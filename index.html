@@ -113,8 +113,8 @@ main{padding:0 16px}
 .hours{display:flex;gap:12px;padding:16px;margin-top:10px;background:var(--soft);border:0;box-shadow:none}
 .hours svg{flex:none;width:24px;height:24px;color:var(--red)}.hours b{display:block}.hours ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px}
 .list{display:grid;gap:8px}
-.ev{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:14px 14px 14px 16px;text-align:left;width:100%;cursor:pointer}
-.ev .tm .num{font-size:26px;display:block}.ev .tm small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.ev{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:14px 14px 14px 16px;text-align:left;width:100%;cursor:pointer}
+.ev .tm .num{font-size:26px;display:block}.ev .dt{width:58px;text-align:center;border-radius:14px;background:var(--soft);color:var(--red);padding:8px 0}.ev .dt .num{font-size:30px;line-height:1;color:var(--red)}.ev .dt small{display:block;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--red);margin:0}.ev .dn{display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:2px}.ev .tm small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
 .ev h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;line-height:1.3;margin:2px 0 6px}
 .ev .dn{display:block;font-size:12px;font-weight:700;color:var(--red)}
 .ev .chev{width:18px;height:18px;color:var(--mute)}
@@ -312,7 +312,10 @@ const pill=e=>`<span class="pill" style="--c:var(${CAT[e.c][1]});--cb:var(${CAT[
 const left=x=>{const n=diffD(T,x.due);return n===0?'Due today':n===1?'Due tomorrow':`Due in ${n} days`};
 const dueH=e=>dlFor(e).map(x=>`<div class="due">${I.clock}${esc(x.title)} — ${esc(left(x).toLowerCase())}</div>`).join('');
 const actsH=e=>`<div class="acts">${e.lk?`<a class="btn pri" href="${esc(e.lk[1])}" target="_blank" rel="noopener">${I.ext}${esc(e.lk[0])}</a>`:''}${calBtns(e)}${e.c!=='off'?`<button class="btn ${going[e.id]?'on':''}" data-go="${e.id}" aria-pressed="${!!going[e.id]}">${I.go}${going[e.id]?"I'm going":'Going?'}</button>`:''}</div>`;
-const row=(e,showDay)=>{const[a,b]=tl(e.s);const f=dlFor(e).length;return`<button class="card ev" data-ev="${e.id}"><span class="tm"><span class="num">${e.s?a:'All'}</span><small>${e.s?b+(e.e?' – '+tStr(e.e):''):'day'}</small></span><span>${showDay?`<span class="dn">${esc(dayName(e.date))}</span>`:''}<h3>${esc(e.t)}${going[e.id]?'<span class="gb">Going</span>':''}</h3><span class="meta">${pill(e)}${e.loc?`<span>${esc(e.loc)}</span>`:''}${f?`<span class="flag">${I.clock.replace('<svg','<svg width="14" height="14"')}Deadline</span>`:''}</span></span>${I.chev}</button>`};
+const row=(e,showDay)=>{const d=e.date<T?T:e.date;const ongoing=e.date<T;const multi=e.until&&e.until!==e.date;
+ const when=e.s?tStr(e.s)+(e.e?' – '+tStr(e.e):''):(multi?(ongoing?'Through '+fmt(e.until,{month:'short',day:'numeric'}):fmt(e.date,{month:'short',day:'numeric'})+' – '+fmt(e.until,{month:'short',day:'numeric'})):'All day');
+ const rel=d===T?'Today · ':d===addD(T,1)?'Tomorrow · ':'';const f=dlFor(e).length;
+ return`<button class="card ev" data-ev="${e.id}"><span class="tm dt"><small>${esc(fmt(d,{month:'short'}).toUpperCase())}</small><span class="num">${dObj(d).getDate()}</span><small>${esc(fmt(d,{weekday:'short'}).toUpperCase())}</small></span><span><span class="dn">${esc(rel+when)}</span><h3>${esc(e.t)}${going[e.id]?'<span class="gb">Going</span>':''}</h3><span class="meta">${pill(e)}${e.loc?`<span>${esc(e.loc)}</span>`:''}${f?`<span class="flag">${I.clock.replace('<svg','<svg width="14" height="14"')}Deadline</span>`:''}</span></span>${I.chev}</button>`};
 
 function home(){
  const h=new Date().getHours();
