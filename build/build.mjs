@@ -144,3 +144,39 @@ try {
   writeFileSync('data/today.json', JSON.stringify({ date: today, birthdays, anniversaries }));
   console.log(`Celebrations today: ${birthdays.length} birthdays, ${anniversaries.length} Real-iversaries`);
 } catch (err) { console.error('Celebrations: ' + err.message); writeFileSync('data/today.json', JSON.stringify({ birthdays: [], anniversaries: [] })); }
+
+// KW National (events.kw.com) — agent-facing national trainings and conventions; leadership/MCA classes left out
+const NATIONAL_DENY = /\bMCA\b|CommandMC|Month End Close|Protect Your Profit|for Leadership|Brokerage Entrepreneur|Behind the Faculty|\bFSO\b|\bOP\b|Operating Principal|Team Leader/i;
+const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+function natDates(s) {
+  // "December 8 - 15, 2026" | "January 30 - February 2, 2027" | "January 5, 2027"
+  const m = s.replace(/\s+/g, ' ').trim().match(/^([A-Za-z]+) (\d{1,2})(?: ?[-–] ?(?:([A-Za-z]+) )?(\d{1,2}))?, (\d{4})$/);
+  if (!m) return null;
+  const y = +m[5], m1 = MONTHS[m[1].toLowerCase()], m2 = m[3] ? MONTHS[m[3].toLowerCase()] : m1;
+  if (!m1 || !m2) return null;
+  const y1 = m2 < m1 ? y - 1 : y;
+  const d1 = `${y1}-${pad(m1)}-${pad(+m[2])}`, d2 = m[4] ? `${y}-${pad(m2)}-${pad(+m[4])}` : d1;
+  return { date: d1, until: d2 };
+}
+try {
+  const r = await fetch('https://events.kw.com/event', { headers: { 'User-Agent': 'Mozilla/5.0 (KW Elite Partners III office app)' } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const html = await r.text();
+  const today = partsIn(new Date(), TZ).d, hi = addDays(today, 200);
+  const seen = new Set(), events = [];
+  for (const chunk of html.split('href="/event/').slice(1)) {
+    const slug = chunk.slice(0, chunk.indexOf('"'));
+    const t = clean((chunk.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || '');
+    const when = clean((chunk.match(/<p class="text-sm font-semibold[^"]*">([\s\S]*?)<\/p>/) || [])[1] || '');
+    const desc = clean(((chunk.match(/<div class="text-md[^"]*">([\s\S]*?)<\/div>/) || [])[1] || '').replace(/<!--[\s\S]*?-->/g, ''));
+    const dt = natDates(when);
+    if (!t || !dt || seen.has(slug) || NATIONAL_DENY.test(t)) continue;
+    if (dt.until < today || dt.date > hi) continue;
+    seen.add(slug);
+    const o = { date: dt.date, s: null, e: null, t, loc: /reunion|camp/i.test(t) ? '' : 'Virtual', d: (desc + ' https://events.kw.com/event/' + slug).trim() };
+    if (dt.until !== dt.date) o.until = dt.until;
+    events.push(o);
+  }
+  writeFileSync('data/national.json', JSON.stringify({ source: 'live', name: 'KW National', generatedAt: new Date().toISOString(), events }));
+  console.log(`KW National: ${events.length} events`);
+} catch (err) { console.error('KW National: ' + err.message + ' — keeping the last saved copy'); if (!existsSync('data/national.json')) writeFileSync('data/national.json', JSON.stringify({ source: 'snapshot', events: [] })); }

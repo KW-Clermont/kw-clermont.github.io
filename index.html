@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KW Elite III">
-<title>Elite Partners III Office Hub</title>
+<meta name="apple-mobile-web-app-title" content="KW Clermont">
+<title>KW Clermont</title>
 <meta name="claude:search" content="A phone-first office app for a real estate brokerage: upcoming trainings, committee meetings, office hours and events from the office calendar and the regional calendar, deadlines with countdowns that disappear once they pass, an updates feed, committee directory and quick links. Agents tap an event to see details, join, add it to their calendar or mark that they're going. Red hero band, white cards with large hanging times, a week strip and a bottom tab bar like a native app.">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){try{await OneSignal.init({appId:"617b02f5-cfec-4974-9651-e82ed317d3c7",serviceWorkerPath:"OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/"},notifyButton:{enable:false}});window.__os=OneSignal;window.dispatchEvent(new Event('os-ready'))}catch(e){console.warn('OneSignal',e)}});</script>
@@ -41,7 +41,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 <style>
 .top{background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
 .top .in{max-width:600px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
-.top img{height:36px;width:auto;display:block}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{height:30px;width:auto;display:block}.brand b{display:block;font-family:'Barlow Condensed','Arial Narrow',Inter,sans-serif;font-size:24px;line-height:1;letter-spacing:.01em}.brand small{display:block;font-size:11px;opacity:.85;margin-top:2px;white-space:nowrap}@media(max-width:360px){.brand small{display:none}}
 .sync{margin-left:auto;font-size:12px;line-height:1.3;text-align:right;opacity:.92}
 .sync b{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:600}
 .dot{width:8px;height:8px;border-radius:50%;background:#7dffa8;box-shadow:0 0 0 3px rgba(125,255,168,.25)}
@@ -50,7 +50,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .view{display:none}.view.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
-<header class="top"><div class="in"><img src="logo-dark.png" alt="Keller Williams Elite Partners III"><div class="sync" id="sync"><b><span class="dot snap"></span>Loading…</b></div></div></header>
+<header class="top"><div class="in"><a class="brand" href="#home" aria-label="KW Clermont home"><img src="kw-mark.png" alt=""><span><b>KW Clermont</b><small>Keller Williams Elite Partners III</small></span></a><div class="sync" id="sync"><b><span class="dot snap"></span>Loading…</b></div></div></header>
 
 <style>
 .hero{background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.14),transparent 55%),radial-gradient(80% 70% at 0% 100%,rgba(0,0,0,.22),transparent 60%),linear-gradient(180deg,var(--red),var(--red2));color:#fff;padding:22px 18px 84px}
@@ -92,7 +92,7 @@ main{padding:0 16px}
     <div id="winBox"></div>
     <div class="sec"><h2>Around Clermont</h2><a href="#local">See all</a></div>
     <div id="locTeaser"></div>
-    <div class="sec"><h2>From the KW region</h2><a href="#calendar" data-srcgo="region">All regional</a></div>
+    <div class="sec"><h2>KW Region &amp; National</h2><a href="#calendar" data-srcgo="all">See all</a></div>
     <div id="regBox"></div>
     <div class="sec"><h2>Latest updates</h2><a href="#updates">See all</a></div>
     <div id="homeUpd"></div>
@@ -127,8 +127,9 @@ main{padding:0 16px}
 .ph{padding:24px 18px 8px}.ph h1{font-size:42px}.ph p{margin:4px 0 0;color:var(--mute)}
 .tools{position:sticky;top:60px;z-index:3;background:var(--bg);padding:10px 0 6px}
 .search{width:100%;min-height:46px;padding:0 14px 0 42px;border-radius:14px;border:1px solid var(--line);background:var(--card) no-repeat 14px 50%/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");font-size:16px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:10px;border-radius:14px;background:var(--line)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin-bottom:10px;border-radius:14px;background:var(--line)}
 .seg button{min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pill.nat{background:none;color:var(--tr);border:1px solid var(--tr);padding:2px 9px}
 .pill.reg{background:none;color:var(--reg);border:1px solid var(--reg);padding:2px 9px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer}
@@ -136,7 +137,7 @@ main{padding:0 16px}
 .mon{font-size:30px;margin:22px 2px 0}
 .day{margin:18px 2px 8px;font-size:14px;font-weight:700;color:var(--mute);scroll-margin-top:170px}.day.t{color:var(--red)}
 </style>
-  <div class="ph"><h1>Calendar</h1><p>Our office plus the KW South Florida Region, in one place.</p></div>
+  <div class="ph"><h1>Calendar</h1><p>Our office, the KW South Florida Region and KW National, in one place.</p></div>
   <main><div class="tools"><div class="seg" id="seg" role="group" aria-label="Which calendars"></div><input class="search" id="q" type="search" placeholder="Search events, people, rooms" aria-label="Search events"><div class="chips" id="chips" role="group" aria-label="Filter events"></div></div>
   <div id="agenda"></div></main>
 </section>
@@ -199,7 +200,7 @@ main{padding:0 16px}
   <main>
     <div id="pushBox2"></div>
     <div class="sec" style="margin-top:12px"><h2>ALC committees</h2></div><div class="com" id="coms"></div>
-    <div class="sec"><h2>New agent corner</h2></div><div id="onb"></div>
+    <div id="onb" hidden></div>
     <div id="vendSec"><div class="sec"><h2>Preferred vendors</h2></div><div id="vend"></div></div>
     <div class="sec"><h2>Quick links</h2></div><div id="links"></div>
     <p class="note">The booklet's quick-links page will be added here.</p>
@@ -246,15 +247,25 @@ const diffD=(a,b)=>Math.round((dObj(b)-dObj(a))/864e5);
 const tl=t=>{if(!t)return['All day',''];let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return[m?`${h}:${pad(m)}`:`${h}`,ap]};
 const tStr=t=>tl(t).join(' ').trim();
 const fmt=(s,o)=>dObj(s).toLocaleDateString('en-US',o);
-let X={local:[],main:[],cele:{},vend:[],wins:[],onb:{}},T,NOW,EV=[],UPD=[],DL=[],OFF={},SRC={},filt='all',q='',srcF='both';
+let X={local:[],main:[],cele:{},vend:[],wins:[],onb:{}},T,NOW,EV=[],UPD=[],DL=[],OFF={},SRC={},filt='all',q='',srcF='office';
 const CAT={tr:['Training','--tr','--trb'],alc:['ALC committees','--alc','--alcb'],off:['Office','--off','--offb'],soc:['Events','--soc','--socb']};
 const cat=t=>/office clos|team meeting/i.test(t)?'off':/\balc\b|retreat/i.test(t)?'alc':/breakthrough|gus|murray|pickle|tech talk|training|class|contract|bootcamp|ignite|mastermind|kscore|zillow|command|luxury|workshop/i.test(t)?'tr':'soc';
 const REGDENY=/TL Lead Gen|Leadership (Meeting|Mtg|Briefing|Training)|Pre-Call|AHA Call|Recruit Luncheon|COR Party|MCTT|Growth Call|Social Equity|Non-Techie|Dollar-Per-Hour|Capper Capital|Juneteenth|Bday/i;
 const nt=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const dayName=s=>s===T?'Today':s===addD(T,1)?'Tomorrow':fmt(s,{weekday:'long',month:'short',day:'numeric'});
 // pull the first useful link out of a description, and strip meeting boilerplate
-function linkOf(d){const u=(d.match(/https:\/\/[^\s<>"]+/)||[])[0];if(!u)return null;
- const lab=/eventbrite/.test(u)?'RSVP on Eventbrite':/zoom\.us\/meeting\/register/.test(u)?'Register on Zoom':/zoom\.us/.test(u)?'Join on Zoom':/meet\.google/.test(u)?'Join on Google Meet':/forms\.gle|docs\.google\.com\/forms/.test(u)?'Open the form':'Open link';return[lab,u]}
+function linkOf(d){d=String(d||'').replace(/&amp;/g,'&');
+ const found=(d.match(/(?:https?:\/\/|www\.)[^\s<>"')]+|\b(?:[\w-]+\.)?(?:zoom\.us|meet\.google\.com|tinyurl\.com|bit\.ly|eventbrite\.com|forms\.gle)\/[^\s<>"')]+/gi)||[]).map(u=>u.replace(/[.,;]+$/,'')).map(u=>/^https?:/i.test(u)?u.replace(/^http:/i,'https:'):'https://'+u);
+ if(!found.length)return null;const rank=u=>/zoom\.us/.test(u)?0:/meet\.google/.test(u)?1:/eventbrite|register|forms/.test(u)?2:/events\.kw\.com/.test(u)?3:4;
+ const u=found.sort((a,b)=>rank(a)-rank(b))[0];
+ const lab=/zoom\.us\/(?:meeting|webinar)\/register/.test(u)?'Register on Zoom':/zoom\.us/.test(u)?'Join on Zoom':/meet\.google/.test(u)?'Join on Google Meet':/eventbrite/.test(u)?'RSVP on Eventbrite':/events\.kw\.com/.test(u)?'Details & register':/forms\.gle|docs\.google\.com\/forms/.test(u)?'Open the form':/tinyurl|bit\.ly/.test(u)?'Join link':'Open link';return[lab,u]}
+// Same event listed on more than one calendar (or twice on one) is shown once: office first, then region, then national
+const STOP=new Set('with the a an and of for to in on at kw keller williams zoom virtual tbd regional region national meeting session sessions class 2026 2027 2028 com www'.split(' '));
+const toks=t=>new Set(String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&!STOP.has(w)&&w.length>1));
+function dupOf(a,b){if(a.date!==b.date)return false;if(a.s&&b.s){const m=x=>+x.slice(0,2)*60+ +x.slice(3);if(Math.abs(m(a.s)-m(b.s))>60)return false}
+ const A=toks(a.t),B=toks(b.t);if(!A.size||!B.size)return false;let n=0;for(const w of A)if(B.has(w))n++;return n/(A.size+B.size-n)>=.5||(n>=2&&(n===A.size||n===B.size))}
+function dedupe(list){const rank=x=>x.src==='region'?1:x.src==='national'?2:0;const sorted=[...list].sort((a,b)=>rank(a)-rank(b));const keep=[];
+ for(const e of sorted){if(/office clos/i.test(e.t)){keep.push(e);continue}const d=keep.find(k=>dupOf(k,e));if(d){if(!d.lk&&e.lk)d.lk=e.lk;continue}keep.push(e)}return keep}
 const fixLoc=e=>{const l=e.loc||'';if(/^https?:\/\//.test(l)){const lk=e.lk||linkOf(l);return{...e,lk,loc:/zoom/i.test(l)?'Zoom':/meet\.google/i.test(l)?'Google Meet':'Online'}}return e};
 const clean=d=>d.replace(/Join with Google Meet:[\s\S]*$/i,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
 const I={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M12 11v6M9 14h6"/></svg>',go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>'};
@@ -274,6 +285,9 @@ async function load(){
   .map((e,i)=>({...e,id:'e'+i+e.date.replace(/-/g,''),until:e.until||e.date,c:cat(e.t),lk:linkOf(e.d||''),dd:clean(e.d||'')})).map(fixLoc);
  let rg;try{rg=await getJSON('data/region.json')}catch(_){rg={events:[]}}
  EV=EV.concat((rg.events||[]).filter(e=>!REGDENY.test(e.t)).map((e,i)=>({...e,src:'region',id:'r'+i+e.date.replace(/-/g,''),until:e.until||e.date,c:cat(e.t),lk:linkOf(e.d||''),dd:clean(e.d||'')})).map(fixLoc));
+ let na;try{na=await getJSON('data/national.json')}catch(_){na={events:[]}}
+ EV=EV.concat((na.events||[]).map((e,i)=>({...e,src:'national',id:'n'+i+e.date.replace(/-/g,''),until:e.until||e.date,c:cat(e.t),lk:linkOf(e.d||''),dd:clean(e.d||'')})).map(fixLoc));
+ EV=dedupe(EV);
  DL=[...(d.deadlines||[]),...calDL];
  render();
 }
@@ -284,7 +298,7 @@ const dlFor=e=>openDL().filter(x=>x.event?nt(x.event)===nt(e.t):false);
 const openUpd=()=>UPD.filter(u=>!u.until||u.until>=T).sort((a,b)=>b.date.localeCompare(a.date));
 const gcal=e=>{const d=e.date.replace(/-/g,'');const dates=e.s?`${d}T${e.s.replace(':','')}00/${d}T${(e.e||e.s).replace(':','')}00`:`${d}/${addD(e.until,1).replace(/-/g,'')}`;
  return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.t,dates,ctz:'America/New_York',details:e.dd+(e.lk?'\n'+e.lk[1]:''),location:e.loc||'KW Elite Partners III, Clermont'})};
-const pill=e=>`<span class="pill" style="--c:var(${CAT[e.c][1]});--cb:var(${CAT[e.c][2]})">${esc(CAT[e.c][0])}</span>`+(e.src==='region'?'<span class="pill reg">KW Region</span>':'');
+const pill=e=>`<span class="pill" style="--c:var(${CAT[e.c][1]});--cb:var(${CAT[e.c][2]})">${esc(CAT[e.c][0])}</span>`+(e.src==='region'?'<span class="pill reg">KW Region</span>':e.src==='national'?'<span class="pill nat">KW National</span>':'');
 const left=x=>{const n=diffD(T,x.due);return n===0?'Due today':n===1?'Due tomorrow':`Due in ${n} days`};
 const dueH=e=>dlFor(e).map(x=>`<div class="due">${I.clock}${esc(x.title)} — ${esc(left(x).toLowerCase())}</div>`).join('');
 const actsH=e=>`<div class="acts">${e.lk?`<a class="btn pri" href="${esc(e.lk[1])}" target="_blank" rel="noopener">${I.ext}${esc(e.lk[0])}</a>`:''}<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">${I.cal}Add to calendar</a>${e.c!=='off'?`<button class="btn ${going[e.id]?'on':''}" data-go="${e.id}" aria-pressed="${!!going[e.id]}">${I.go}${going[e.id]?"I'm going":'Going?'}</button>`:''}</div>`;
@@ -303,15 +317,15 @@ function home(){
  if(cl.length){hb.style.display='flex';hb.className='card hours';hb.innerHTML=`${I.info}<div><b>Holiday hours</b><ul>${cl.map(e=>`<li>${esc(fmt(e.date,{weekday:'short',month:'short',day:'numeric'}))} — ${/clos\w* at/i.test(e.t)&&e.s?'closes at '+esc(tStr(e.s)):'closed'}</li>`).join('')}</ul></div>`}else hb.style.display='none';
  const soon=up.filter(e=>e!==nx&&e.c!=='off'&&e.date>=T&&e.date<=addD(T,7)).slice(0,5);
  $('soon').innerHTML=soon.length?`<div class="list">${soon.map(e=>row(e,1)).join('')}</div>`:'<div class="card empty">Nothing else on the calendar this week.</div>';
- const seenT=new Set();const rg=all.filter(e=>e.src==='region'&&e.date>=T&&!seenT.has(e.t)&&seenT.add(e.t)).slice(0,4);
+ const seenT=new Set();const rg=all.filter(e=>(e.src==='region'||e.src==='national')&&e.date>=T&&!seenT.has(e.t)&&seenT.add(e.t)).slice(0,4);
  $('regBox').innerHTML=rg.length?`<div class="list">${rg.map(e=>row(e,1)).join('')}</div>`:'<div class="card empty">No regional events coming up.</div>';
  $('homeUpd').innerHTML=openUpd().slice(0,2).map(updH).join('')||'<div class="card empty">No new updates.</div>';
  poll();
 }
 function cal(){
  $('chips').innerHTML=[['all','All'],...Object.entries(CAT).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${esc(v)}</button>`).join('');
- $('seg').innerHTML=[['both','Both'],['office','Office'],['region','KW Region']].map(([k,v])=>`<button data-src="${k}" aria-pressed="${srcF===k}">${esc(v)}</button>`).join('');
- const qq=q.toLowerCase();const items=upcoming().filter(e=>(srcF==='both'||(srcF==='region')===(e.src==='region'))&&(filt==='all'||e.c===filt)&&(!qq||(e.t+' '+e.loc+' '+e.dd).toLowerCase().includes(qq)));
+ $('seg').innerHTML=[['office','Office'],['region','Region'],['national','National'],['all','All']].map(([k,v])=>`<button data-src="${k}" aria-pressed="${srcF===k}">${esc(v)}</button>`).join('');
+ const qq=q.toLowerCase();const items=upcoming().filter(e=>(srcF==='all'||(srcF==='office'?!e.src||e.src==='office':e.src===srcF))&&(filt==='all'||e.c===filt)&&(!qq||(e.t+' '+e.loc+' '+e.dd).toLowerCase().includes(qq)));
  if(!items.length){$('agenda').innerHTML='<div class="card empty">No upcoming events match.</div>';return}
  let out='',cur='',mon='';
  for(const e of items){const d=e.date<T?T:e.date;const m=fmt(d,{month:'long',year:'numeric'});
@@ -375,7 +389,7 @@ function openEv(id){const e=EV.find(x=>x.id===id);if(!e)return;const t=e.s?tStr(
  $('shB').innerHTML=`<button class="x" id="shX" aria-label="Close">×</button><div class="meta" style="padding-top:12px">${esc(fmt(e.date,{weekday:'long',month:'long',day:'numeric'}))}${e.until!==e.date?' – '+esc(fmt(e.until,{month:'long',day:'numeric'})):''}</div><h3 id="shT">${esc(e.t)}</h3><div class="meta"><span>${esc(t)}</span>${pill(e)}${e.loc?`<span>${esc(e.loc)}</span>`:''}</div>${e.dd?`<p class="desc">${esc(e.dd)}</p>`:''}${dueH(e)}${actsH(e)}`;
  $('sheet').classList.add('on');$('shX').focus()}
 const closeSh=()=>$('sheet').classList.remove('on');
-function sync(){const s=$('sync');if(SRC.live)s.innerHTML=`<b><span class="dot"></span>Live</b>Synced ${esc(SRC.at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))}`;else s.innerHTML=`<b><span class="dot snap"></span>Preview</b>Office + region as of ${esc(fmt(SRC.asOf||T,{month:'short',day:'numeric'}))}`}
+function sync(){const s=$('sync');if(SRC.live)s.innerHTML=`<b><span class="dot"></span>Live</b>Synced ${esc(SRC.at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))}`;else s.innerHTML=`<b><span class="dot snap"></span>Preview</b>Calendars as of ${esc(fmt(SRC.asOf||T,{month:'short',day:'numeric'}))}`}
 function render(){const n=new Date();T=ds(n);NOW=`${pad(n.getHours())}:${pad(n.getMinutes())}`;home();pushUI();cal();upd();office();local();celeWins();vendors();onboarding();sync()}
 function route(){const v=(location.hash||'#home').slice(1);const ok=['home','calendar','local','updates','office'].includes(v)?v:'home';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
@@ -387,7 +401,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
  const f=t.closest('[data-f]');if(f){filt=f.dataset.f;cal();return}
  const sb=t.closest('[data-src]');if(sb){srcF=sb.dataset.src;cal();return}
  const sg=t.closest('[data-srcgo]');if(sg){srcF=sg.dataset.srcgo;filt='all';cal()}
- const wd=t.closest('[data-day]');if(wd){filt='all';srcF='both';q='';$('q').value='';cal();setTimeout(()=>{const el=$('d-'+wd.dataset.day);if(el)el.scrollIntoView({block:'start'})},60);return}
+ const wd=t.closest('[data-day]');if(wd){filt='all';srcF='all';q='';$('q').value='';cal();setTimeout(()=>{const el=$('d-'+wd.dataset.day);if(el)el.scrollIntoView({block:'start'})},60);return}
  const p=t.closest('[data-poll]');if(p){store('hub.poll',p.dataset.poll);const keep=$('idea').value,kn=$('nm').value;poll();$('idea').value=keep;$('nm').value=kn;$('thx').textContent='Sending…';sendForm(p.dataset.poll,'').then(ok=>{$('thx').textContent=ok?'Thanks — vote counted.':'Couldn\'t send — check your connection and tap again.'});return}
  const pu=t.closest('[data-push]');if(pu){pushToggle(pu.dataset.push==='on');return}
  const ob=t.closest('[data-onb]');if(ob){done[ob.dataset.onb]=ob.checked;store('hub.onb',JSON.stringify(done));onboarding();return}
