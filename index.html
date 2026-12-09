@@ -306,7 +306,7 @@ function icsHref(e){if(e.k)return`data/ics/${e.k}.ics`;const z=(d,t)=>d.replace(
   'SUMMARY:'+x(e.t),e.loc?'LOCATION:'+x(e.loc):'',(e.dd||e.d)?'DESCRIPTION:'+x((e.dd||e.d)+(e.lk?' '+e.lk[1]:'')):'','END:VEVENT','END:VCALENDAR'].filter(Boolean);
  return'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.join('\r\n'))}
 const isApple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-const calBtns=e=>{const a=`<a class="btn" href="${esc(icsHref(e))}" download="${esc((e.t||'event').replace(/[^\w\s-]/g,'').trim().slice(0,40)||'event')}.ics">${I.cal}Apple Calendar</a>`,g=`<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">${I.cal}Google Calendar</a>`;return isApple?a+g:g+a};
+const calBtns=e=>{const h=icsHref(e);const a=`<a class="btn" href="${esc(h)}"${h.startsWith('data:')?` download="${esc((e.t||'event').replace(/[^\w\s-]/g,'').trim().slice(0,40)||'event')}.ics"`:''}>${I.cal}Apple Calendar</a>`,g=`<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">${I.cal}Google Calendar</a>`;return isApple?a+g:g+a};
 const pill=e=>`<span class="pill" style="--c:var(${CAT[e.c][1]});--cb:var(${CAT[e.c][2]})">${esc(CAT[e.c][0])}</span>`+(e.src==='region'?'<span class="pill reg">KW Region</span>':e.src==='national'?'<span class="pill nat">KW National</span>':'');
 const left=x=>{const n=diffD(T,x.due);return n===0?'Due today':n===1?'Due tomorrow':`Due in ${n} days`};
 const dueH=e=>dlFor(e).map(x=>`<div class="due">${I.clock}${esc(x.title)} — ${esc(left(x).toLowerCase())}</div>`).join('');
