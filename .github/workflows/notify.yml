@@ -1,0 +1,25 @@
+name: Morning phone reminders
+on:
+  schedule:
+    - cron: '45 11 * * *'   # 6:45 AM Eastern (7:45 in summer); GitHub may start it a little late
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pull fresh calendars
+        env:
+          OFFICE_ICS_URL: ${{ secrets.OFFICE_ICS_URL }}
+          CELEBRATIONS_JSON: ${{ secrets.CELEBRATIONS_JSON }}
+          REGION_ICS_URL: https://calendar.google.com/calendar/ical/kw.com_4ud5if3e3tfg3tk0kpfcfaq920%40group.calendar.google.com/public/basic.ics
+        run: node build/build.mjs
+      - name: Send reminders
+        env:
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+        run: node build/notify.mjs
