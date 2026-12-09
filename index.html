@@ -82,8 +82,8 @@ main{padding:0 16px}
   <div class="hero"><div class="in"><h1>KW Clermont</h1><p id="today"></p></div></div>
   <div class="lift" id="nextBox"></div>
   <main>
-    <nav class="week" id="week" aria-label="This week"></nav>
     <div id="pushBox"></div>
+    <nav class="week" id="week" aria-label="This week"></nav>
     <div id="dlWrap"></div>
     <div class="card" id="hours" style="display:none"></div>
     <div class="sec"><h2>Coming up</h2><a href="#calendar">Full calendar</a></div>
@@ -108,7 +108,8 @@ main{padding:0 16px}
 .ring .num{font-size:24px;color:var(--red);line-height:.9}.ring small{display:block;font-size:10px;font-weight:700;color:var(--mute)}
 .dl h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.25}
 .dl p{margin:3px 0 0;font-size:14px;color:var(--mute)}
-.push{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;padding:16px;margin-top:14px}.push>div{flex:1 1 180px}.push .pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--red);flex:none}.push .pi svg{width:24px;height:24px}.push b{display:block}.push p{margin:2px 0 0;font-size:14px;color:var(--mute)}.push .btn{margin-left:auto}.push.on .pi{background:var(--locb);color:var(--loc)}.push ol{margin:6px 0 0;padding-left:18px;font-size:14px}
+.push{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;padding:16px;margin-top:14px}.push>div{flex:1 1 180px}.push .pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--red);flex:none}.push .pi svg{width:24px;height:24px}.push b{display:block}.push p{margin:2px 0 0;font-size:14px;color:var(--mute)}.push .btn{margin-left:auto}.push.on .pi{background:var(--locb);color:var(--loc)}.push ol{margin:6px 0 0;padding-left:18px;font-size:14px}.push.ios{align-items:flex-start}.push .steps li{margin:6px 0;line-height:1.45}.push .steps b{display:inline}
+.hint{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:nudge 1.6s ease-in-out infinite;pointer-events:none}#pushBox2 .hint{display:none}@keyframes nudge{50%{transform:translate(4px,4px)}}
 .hours{display:flex;gap:12px;padding:16px;margin-top:10px;background:var(--soft);border:0;box-shadow:none}
 .hours svg{flex:none;width:24px;height:24px;color:var(--red)}.hours b{display:block}.hours ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px}
 .list{display:grid;gap:8px}
@@ -380,8 +381,15 @@ function onboarding(){const st=X.onb.stages||[];$('onb').innerHTML=(X.onb.sample
 const bell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+// Android/Chrome can install with one tap; iPhone needs the Share menu (Apple doesn't let sites add themselves)
+let installEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;pushUI()});
+window.addEventListener('appinstalled',()=>{installEvt=null;pushUI()});
+const dots='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="vertical-align:-3px"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+const shareI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const plusI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
 function pushUI(){const OS=window.__os;let h='';
- if(isIOS&&!standalone)h=`<div class="card push">${'<span class="pi">'+bell+'</span>'}<div><b>Get reminders on your phone</b><p>First add this app to your Home Screen:</p><ol><li>Tap the Share button in Safari</li><li>Tap <b style="display:inline">Add to Home Screen</b></li><li>Open the app from your Home Screen and tap Turn on</li></ol></div></div>`;
+ if(isIOS&&!standalone)h=`<div class="card push ios"><span class="pi">${plusI.replace('width="18" height="18"','width="24" height="24"')}</span><div><b>Put KW Clermont on your Home Screen</b><p>Then you can turn on reminders. Takes 10 seconds:</p><ol class="steps"><li>Tap ${dots} <b>(bottom right, next to the web address)</b> — on older iPhones tap ${shareI} instead</li><li>Tap ${shareI} <b>Share</b></li><li>Scroll down and tap ${plusI} <b>Add to Home Screen</b>, then <b>Add</b></li><li>Open <b>KW Clermont</b> from your Home Screen and tap <b>Turn on</b></li></ol></div></div>`;
+ else if(installEvt&&!standalone)h=`<div class="card push"><span class="pi">${plusI.replace('width="18" height="18"','width="24" height="24"')}</span><div><b>Install the KW Clermont app</b><p>One tap adds it to your phone like a real app.</p></div><button class="btn pri" data-install="1">Install</button></div>`;
  else if(!OS||!OS.Notifications||!OS.Notifications.isPushSupported())h='';
  else if(OS.Notifications.permission&&OS.User.PushSubscription.optedIn)h=`<div class="card push on"><span class="pi">${bell}</span><div><b>Reminders are on</b><p>Office events, deadlines and updates.</p></div><button class="btn" data-push="off">Turn off</button></div>`;
  else h=`<div class="card push"><span class="pi">${bell}</span><div><b>Turn on reminders</b><p>Morning heads-ups for office events and deadline alerts.</p></div><button class="btn pri" data-push="on">Turn on</button></div>`;
@@ -413,6 +421,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
  const sg=t.closest('[data-srcgo]');if(sg){srcF=sg.dataset.srcgo;filt='all';cal()}
  const wd=t.closest('[data-day]');if(wd){filt='all';srcF='all';q='';$('q').value='';cal();setTimeout(()=>{const el=$('d-'+wd.dataset.day);if(el)el.scrollIntoView({block:'start'})},60);return}
  const p=t.closest('[data-poll]');if(p){store('hub.poll',p.dataset.poll);const keep=$('idea').value,kn=$('nm').value;poll();$('idea').value=keep;$('nm').value=kn;$('thx').textContent='Sending…';sendForm(p.dataset.poll,'').then(ok=>{$('thx').textContent=ok?'Thanks — vote counted.':'Couldn\'t send — check your connection and tap again.'});return}
+ if(t.closest('[data-install]')&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;pushUI()});return}
  const pu=t.closest('[data-push]');if(pu){pushToggle(pu.dataset.push==='on');return}
  const ob=t.closest('[data-onb]');if(ob){done[ob.dataset.onb]=ob.checked;store('hub.onb',JSON.stringify(done));onboarding();return}
  if(t.id==='copyCap'){navigator.clipboard.writeText($('cap').textContent).then(()=>{$('capThx').textContent='Copied — paste it into your post.'},()=>{$('capThx').textContent='Press and hold the caption to copy it.'});return}
