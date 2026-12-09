@@ -1,0 +1,52 @@
+{
+"source": "snapshot",
+"asOf": "2026-12-09",
+"name": "Clermont Main Street",
+"events": [
+{
+"date": "2026-12-13",
+"s": "09:00",
+"e": "14:00",
+"t": "Downtown Clermont Farmers Market",
+"loc": "752 W Montrose St",
+"d": "Fresh produce, handcrafted goods and local vendors in the heart of downtown.",
+"url": "https://clermontdowntown.com/events"
+},
+{
+"date": "2026-12-18",
+"s": "18:30",
+"e": "21:00",
+"t": "December Wine Stroll",
+"loc": "756 W Montrose St",
+"d": "Sample red, white and rosé wines at 20+ participating downtown businesses. Rain or shine.",
+"url": "https://clermontdowntown.com/events"
+},
+{
+"date": "2026-12-20",
+"s": "09:00",
+"e": "14:00",
+"t": "Downtown Clermont Farmers Market",
+"loc": "752 W Montrose St",
+"d": "Fresh produce, handcrafted goods and local vendors in the heart of downtown.",
+"url": "https://clermontdowntown.com/events"
+},
+{
+"date": "2026-12-23",
+"s": "09:00",
+"e": "10:00",
+"t": "Clermont Matters",
+"loc": "490 West Ave (Historic Village)",
+"d": "Every fourth Wednesday: hear what's happening downtown from the people making it happen.",
+"url": "https://clermontdowntown.com/events"
+},
+{
+"date": "2026-12-27",
+"s": "09:00",
+"e": "14:00",
+"t": "Downtown Clermont Farmers Market",
+"loc": "752 W Montrose St",
+"d": "Fresh produce, handcrafted goods and local vendors in the heart of downtown.",
+"url": "https://clermontdowntown.com/events"
+}
+]
+}

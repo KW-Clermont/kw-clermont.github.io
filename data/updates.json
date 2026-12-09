@@ -1,0 +1,54 @@
+{
+"updates": [
+{
+"date": "2026-12-09",
+"until": "2027-01-01",
+"title": "Holiday office hours",
+"body": [
+"Plan showings and closings around these:"
+],
+"list": [
+"Wed Dec 23 — closes at 2 PM",
+"Thu Dec 24 & Fri Dec 25 — closed",
+"Wed Dec 30 — closes at 2 PM",
+"Thu Dec 31 & Fri Jan 1 — closed"
+]
+},
+{
+"date": "2026-12-08",
+"until": "2026-12-16",
+"title": "Wrap It Up — Wednesday, Dec 16",
+"body": [
+"Our last team meeting of 2026 is at noon, followed by the Wrap It Up holiday social.",
+"Angel Tree gifts are due that day — bring them with you."
+],
+"event": "Holiday Event – Wrap It Up"
+},
+{
+"date": "2026-12-07",
+"until": "2026-12-10",
+"title": "Breakthrough 120 runs all week",
+"body": [
+"Four mornings, 9 AM to noon in the Training Room:"
+],
+"list": [
+"Mon — Lead Gen & Follow-Up",
+"Tue — Buyer & Seller Appointments",
+"Wed — Open Houses",
+"Thu — Social Media + Modern Lead Gen"
+],
+"link": [
+"RSVP on Eventbrite",
+"https://www.eventbrite.com/e/breakthrough-120-tickets-2005406089598"
+]
+},
+{
+"date": "2026-12-04",
+"until": "2027-01-08",
+"title": "Save the date: 2027 ALC Retreat",
+"body": [
+"Friday, January 8 — a welcome event for our 2027 ALC members."
+]
+}
+]
+}

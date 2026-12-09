@@ -1,0 +1,75 @@
+{
+"address": "1200 Oakley Seaver Dr., Suite 206, Clermont, FL 34711",
+"map": "https://www.google.com/maps/search/?api=1&query=1200+Oakley+Seaver+Dr+Suite+206+Clermont+FL+34711",
+"committees": [
+{
+"name": "Culture",
+"lead": "Matt Yoder",
+"match": "Culture",
+"about": "Meets with Matt, Trevor and Vinny to shape the culture of our Market Center."
+},
+{
+"name": "Social",
+"lead": "Dr. Joa Claircius",
+"match": "Social Committee",
+"about": "Plans agent-to-agent events that build relationships and make the office a welcoming place to connect."
+},
+{
+"name": "Community Awareness",
+"lead": "Regina Cruz-Morales",
+"match": "Community Awareness",
+"about": "Grows our community presence through local relationships, volunteering and outreach."
+},
+{
+"name": "Growth",
+"lead": "Ed Lian",
+"match": "Growth",
+"about": "Attract, engage and welcome talented agents by sharing our Market Center's value, culture and opportunities."
+},
+{
+"name": "Education",
+"lead": "Tania Matthews",
+"match": "Education",
+"about": "Develops and promotes training, workshops and learning for agents."
+},
+{
+"name": "Finance",
+"lead": "Chris Chuck",
+"match": "Finance",
+"about": "Monitor income and expenses, budgeting and forecasting — for your own business and the Market Center."
+},
+{
+"name": "Agent Success",
+"lead": "Trevor Zwick",
+"match": "Agent Success",
+"about": "Sharpen conversations, build confidence, practice lead generation and grow your business."
+}
+],
+"links": [
+[
+"Our Facebook page",
+"Keller Williams Elite Partners III – Clermont",
+"https://www.facebook.com/KWElitePartnersIII"
+],
+[
+"Breakthrough 120 sign-up",
+"Eventbrite",
+"https://www.eventbrite.com/e/breakthrough-120-tickets-2005406089598"
+],
+[
+"Tuesday training with Gus",
+"Zoom registration",
+"https://us02web.zoom.us/meeting/register/3SnT_ONPT8KjCFxFrRhFQg#/registration"
+],
+[
+"Pickle Barrel Sessions",
+"New agents · invitation only",
+"https://www.eventbrite.com/e/pickle-barrel-sessions-invitation-only-tickets-784551844687"
+],
+[
+"Contract classes",
+"Murray Coleman",
+"https://www.murraycoleman.com"
+]
+]
+}

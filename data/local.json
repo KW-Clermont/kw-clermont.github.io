@@ -1,0 +1,48 @@
+{
+"note": "Hand-picked local happenings. Each item drops off after its last date.",
+"items": [
+{
+"t": "Enchanted Forest of Trees",
+"date": "2026-11-21",
+"until": "2027-01-02",
+"loc": "Victory Pointe Park, Clermont",
+"d": "Trees decorated by local businesses and groups along the lakeside trail. Free.",
+"tip": "Great family pop-by: invite past clients for an evening stroll.",
+"kind": "holiday"
+},
+{
+"t": "Christmas Festival at Southern Hill Farms",
+"date": "2026-12-12",
+"until": "2026-12-20",
+"days": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
+"s": "13:00",
+"e": "20:00",
+"loc": "16651 Schofield Rd, Clermont",
+"d": "Snow showers, holiday lights, treats, an outdoor movie, fire pits and a holiday market. Advance tickets required.",
+"url": "https://www.southernhillfarms.com",
+"tip": "Client gift idea: a pair of tickets for buyers who just closed.",
+"kind": "holiday"
+},
+{
+"t": "Christmas lights drive",
+"date": "2026-12-01",
+"until": "2026-12-31",
+"loc": "Clermont & South Lake County neighborhoods",
+"d": "Self-guided drive past decorated homes and neighborhood light displays.",
+"tip": "Film a quick neighborhood lights reel — easy, local social content.",
+"kind": "holiday"
+},
+{
+"t": "Trailblazer Holiday Fest",
+"date": "2026-12-12",
+"loc": "Clermont Waterfront / Clermont Trail",
+"d": "Bike ride or walk on the Clermont Trail — you choose your distance.",
+"kind": "community"
+}
+]
+}

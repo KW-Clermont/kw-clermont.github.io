@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b40101">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KW Elite III">
+<title>Elite Partners III Office Hub</title>
+<meta name="claude:search" content="A phone-first office app for a real estate brokerage: upcoming trainings, committee meetings, office hours and events from the office calendar and the regional calendar, deadlines with countdowns that disappear once they pass, an updates feed, committee directory and quick links. Agents tap an event to see details, join, add it to their calendar or mark that they're going. Red hero band, white cards with large hanging times, a week strip and a bottom tab bar like a native app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, quick office bulletin — readable in five seconds on a phone
+   IDEA: the lobby bulletin board rebuilt as an app on every agent's home screen
+   PICTURE: red hero with the greeting, the "Up next" card lifting out of it, a week strip below
+   COLOUR+TYPE: KW red field, white cards, warm gray ground; Barlow Condensed titles and numbers echo the logo, Inter body
+   LAYOUT: one 600px app column, sticky header, bottom tab bar */
+:root{color-scheme:light dark;--red:#b40101;--red2:light-dark(#8f0000,#5c0808);--bg:light-dark(#f3f1ee,#111);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#191919,#f2f2f2);--mute:light-dark(#6d6e71,#a4a4a8);--line:light-dark(#e7e4df,#2b2b2b);--soft:light-dark(#fcecec,#361414);--tr:light-dark(#1f5fa8,#86b8f0);--trb:light-dark(#e8f0fa,#16253a);--alc:light-dark(#6f45a8,#c6a6f0);--alcb:light-dark(#f1ebf9,#2a1f3a);--off:light-dark(#5d5e61,#b8b8bc);--offb:light-dark(#efeeec,#262626);--soc:light-dark(#b40101,#ff8f86);--socb:light-dark(#fcecec,#361414);--reg:light-dark(#8a5a00,#f2c46b);--loc:light-dark(#0d6b5e,#73d4c1);--locb:light-dark(#e3f3ef,#123430);--regb:light-dark(#fbf1dc,#3a2d12);--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px -14px rgba(0,0,0,.28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}button,input{font:inherit;color:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.on{background:var(--soft);border-color:var(--red);color:var(--red)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--tr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:600px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.top img{height:36px;width:auto;display:block}
+.sync{margin-left:auto;font-size:12px;line-height:1.3;text-align:right;opacity:.92}
+.sync b{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#7dffa8;box-shadow:0 0 0 3px rgba(125,255,168,.25)}
+.dot.snap{background:#ffd66b;box-shadow:0 0 0 3px rgba(255,214,107,.25)}
+.app{max-width:600px;margin:0 auto;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<header class="top"><div class="in"><img src="logo-dark.png" alt="Keller Williams Elite Partners III"><div class="sync" id="sync"><b><span class="dot snap"></span>Loading…</b></div></div></header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.14),transparent 55%),radial-gradient(80% 70% at 0% 100%,rgba(0,0,0,.22),transparent 60%),linear-gradient(180deg,var(--red),var(--red2));color:#fff;padding:22px 18px 84px}
+.hero .in{max-width:600px;margin:0 auto}
+.hero h1{font-size:44px}.hero p{margin:6px 0 0;opacity:.9}
+.lift{margin:-64px 16px 0;position:relative}
+.next{padding:20px}
+.next .lab{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.02em}
+.next .when{font-size:56px;color:var(--ink);margin-top:4px}
+.next .when small{font-size:22px;color:var(--mute);margin-left:6px}
+.next h3{font-size:30px;margin:6px 0 8px}
+.next p{margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cb);color:var(--c)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--mute);font-size:14px}
+.due{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--red);font-weight:600;font-size:14px}
+.due svg{width:18px;height:18px;flex:none}
+main{padding:0 16px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 12px}
+.sec h2{font-size:27px}.sec a{font-size:14px;color:var(--red);font-weight:600;text-decoration:none}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none}
+.wd span{font-size:12px;color:var(--mute);font-weight:600}.wd .num{font-size:24px}
+.wd.t{background:var(--ink);border-color:var(--ink);color:var(--bg)}.wd.t span{color:inherit;opacity:.75}
+.dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+</style>
+<div class="app">
+<section class="view on" id="v-home" aria-label="Home">
+  <div class="hero"><div class="in"><h1 id="greet">Hello</h1><p id="today"></p></div></div>
+  <div class="lift" id="nextBox"></div>
+  <main>
+    <nav class="week" id="week" aria-label="This week"></nav>
+    <div id="dlWrap"></div>
+    <div class="card" id="hours" style="display:none"></div>
+    <div class="sec"><h2>Coming up</h2><a href="#calendar">Full calendar</a></div>
+    <div id="soon"></div>
+    <div id="celeBox"></div>
+    <div id="winBox"></div>
+    <div class="sec"><h2>Around Clermont</h2><a href="#local">See all</a></div>
+    <div id="locTeaser"></div>
+    <div class="sec"><h2>From the KW region</h2><a href="#calendar" data-srcgo="region">All regional</a></div>
+    <div id="regBox"></div>
+    <div class="sec"><h2>Latest updates</h2><a href="#updates">See all</a></div>
+    <div id="homeUpd"></div>
+    <div class="sec"><h2>Help shape this app</h2></div>
+    <div id="pollBox"></div>
+  </main>
+</section>
+
+<style>
+.dl{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--soft) 0)}
+.ring div{width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.ring .num{font-size:24px;color:var(--red);line-height:.9}.ring small{display:block;font-size:10px;font-weight:700;color:var(--mute)}
+.dl h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.25}
+.dl p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.hours{display:flex;gap:12px;padding:16px;margin-top:10px;background:var(--soft);border:0;box-shadow:none}
+.hours svg{flex:none;width:24px;height:24px;color:var(--red)}.hours b{display:block}.hours ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px}
+.list{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:14px 14px 14px 16px;text-align:left;width:100%;cursor:pointer}
+.ev .tm .num{font-size:26px;display:block}.ev .tm small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.ev h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;line-height:1.3;margin:2px 0 6px}
+.ev .dn{display:block;font-size:12px;font-weight:700;color:var(--red)}
+.ev .chev{width:18px;height:18px;color:var(--mute)}
+.flag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--red);margin-left:6px}
+.gb{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.empty{padding:28px 16px;text-align:center;color:var(--mute)}
+</style>
+
+<section class="view" id="v-calendar" aria-label="Calendar">
+<style>
+.ph{padding:24px 18px 8px}.ph h1{font-size:42px}.ph p{margin:4px 0 0;color:var(--mute)}
+.tools{position:sticky;top:60px;z-index:3;background:var(--bg);padding:10px 0 6px}
+.search{width:100%;min-height:46px;padding:0 14px 0 42px;border-radius:14px;border:1px solid var(--line);background:var(--card) no-repeat 14px 50%/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:10px;border-radius:14px;background:var(--line)}
+.seg button{min-height:40px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pill.reg{background:none;color:var(--reg);border:1px solid var(--reg);padding:2px 9px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mon{font-size:30px;margin:22px 2px 0}
+.day{margin:18px 2px 8px;font-size:14px;font-weight:700;color:var(--mute);scroll-margin-top:170px}.day.t{color:var(--red)}
+</style>
+  <div class="ph"><h1>Calendar</h1><p>Our office plus the KW South Florida Region, in one place.</p></div>
+  <main><div class="tools"><div class="seg" id="seg" role="group" aria-label="Which calendars"></div><input class="search" id="q" type="search" placeholder="Search events, people, rooms" aria-label="Search events"><div class="chips" id="chips" role="group" aria-label="Filter events"></div></div>
+  <div id="agenda"></div></main>
+</section>
+
+<section class="view" id="v-local" aria-label="Around Clermont">
+<style>
+.lhero{background:linear-gradient(160deg,var(--loc),color-mix(in srgb,var(--loc) 70%,#000));color:#fff;padding:26px 18px 30px}
+.lhero .in{max-width:600px;margin:0 auto}.lhero h1{font-size:44px}.lhero p{margin:6px 0 0;opacity:.92}
+.lc{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:16px;margin-bottom:10px}
+.db{border-radius:14px;background:var(--locb);color:var(--loc);text-align:center;padding:8px 0;align-self:start}
+.db small{display:block;font-size:12px;font-weight:800;letter-spacing:.04em}.db .num{font-size:28px;line-height:1}
+.lc h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;line-height:1.3}
+.lc p{margin:6px 0 0;font-size:15px}
+.tip{display:flex;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--locb);color:var(--loc);font-size:14px;font-weight:600}
+.tip svg{width:18px;height:18px;flex:none;margin-top:1px}
+.post{padding:18px;margin-top:6px}.post h3{font-size:26px}.post pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 0}
+.src{font-size:12px;color:var(--mute);margin:4px 2px 0}
+</style>
+  <div class="lhero"><div class="in"><h1>Around Clermont</h1><p id="locSub">What's happening in town — for pop-bys, open-house timing and social posts.</p></div></div>
+  <main><div class="sec"><h2>Coming up</h2></div><div id="locList"></div>
+  <div class="card post"><h3>Make it a post</h3><p style="margin:6px 0 0;color:var(--mute);font-size:15px">A ready-to-paste caption for your social media, built from this list.</p><pre id="cap"></pre><div class="acts"><button class="btn pri" id="copyCap">Copy caption</button></div><div class="thx" id="capThx" aria-live="polite"></div></div>
+  <p class="src">Downtown events come from Clermont Main Street's calendar; holiday picks are added by the office. Always check the organizer for final times.</p></main>
+</section>
+
+<section class="view" id="v-updates" aria-label="Updates">
+<style>
+.up{padding:20px;margin-bottom:12px}
+.up .d{font-size:13px;color:var(--mute);font-weight:600}
+.up h3{font-size:27px;margin:4px 0 8px}.up p{margin:0 0 8px}.up ul{margin:0 0 8px;padding-left:20px}
+.up .new{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.note{font-size:13px;color:var(--mute);margin:0 2px 12px}
+</style>
+  <div class="ph"><h1>Office updates</h1><p>Everything from the weekly blasts, in one place. Old posts clear themselves.</p></div>
+  <main><p class="note">Sample posts written from the calendar; your weekly update blasts will replace them.</p><div id="updList"></div></main>
+</section>
+
+<section class="view" id="v-office" aria-label="Office">
+<style>
+.com{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cm{padding:16px;display:flex;flex-direction:column;gap:8px}
+.cm .hd{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--alcb);color:var(--alc);font-weight:800;font-size:15px}
+.cm h3{font-size:22px}.cm .ld{font-size:14px;color:var(--mute)}.cm p{margin:0;font-size:14px}
+.cm .nx{font-size:13px;font-weight:600;color:var(--alc)}
+.lk{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;margin-bottom:8px}
+.lk svg{flex:none;width:22px;height:22px;color:var(--red)}.lk b{display:block}.lk span span{font-size:14px;color:var(--mute)}
+.stage{padding:16px;margin-bottom:10px}.stage h3{font-size:22px;display:flex;justify-content:space-between;align-items:baseline}.stage h3 span{font-family:Inter,sans-serif;font-size:13px;color:var(--mute);font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:4px;transition:width .3s}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}.chk input{width:22px;height:22px;accent-color:var(--red);flex:none;margin:0}
+.chk.done span{color:var(--mute);text-decoration:line-through}
+.vd{display:grid;gap:4px;padding:14px 16px;margin-bottom:8px}.vd b{font-size:16px}.vd .cat{font-size:12px;font-weight:700;color:var(--red)}.vd .acts{margin-top:8px}
+.soon{padding:18px;border:2px dashed var(--line);border-radius:18px;color:var(--mute);font-size:15px;box-shadow:none;background:none}
+.cele{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cg{padding:18px;margin-bottom:10px;background:linear-gradient(135deg,var(--soft),var(--card) 70%)}.cg h3{font-size:26px;color:var(--red)}.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.nm{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}.nm .av{width:36px;height:36px;font-size:13px;background:var(--red);color:#fff}.nm.an .av{background:var(--reg)}
+.cc{flex:none;width:156px;padding:14px;text-align:center}.cc .ck{display:inline-block;margin:6px 0 4px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--red);background:var(--soft);border-radius:999px;padding:2px 8px}.cc .ck.an{color:var(--reg);background:var(--regb)}.cc span:last-child{display:block}.cc .av{margin:0 auto 8px;background:var(--soft);color:var(--red)}.cc b{display:block;font-size:15px;line-height:1.25}.cc span{font-size:13px;color:var(--mute)}
+.win{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 16px;margin-bottom:8px;align-items:center}.win .wi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--red)}.win .wi svg{width:22px;height:22px}.win b{display:block}.win span{font-size:14px;color:var(--mute)}
+.inst{padding:20px;margin-top:4px}.inst h3{font-size:26px;margin-bottom:8px}.inst ol{margin:4px 0 10px;padding-left:20px}
+</style>
+  <div class="ph"><h1>Our office</h1><p>Committees, quick links and how to keep this app on your phone.</p></div>
+  <main>
+    <div class="sec" style="margin-top:12px"><h2>ALC committees</h2></div><div class="com" id="coms"></div>
+    <div class="sec"><h2>New agent corner</h2></div><div id="onb"></div>
+    <div id="vendSec"><div class="sec"><h2>Preferred vendors</h2></div><div id="vend"></div></div>
+    <div class="sec"><h2>Quick links</h2></div><div id="links"></div>
+    <p class="note">The booklet's quick-links page will be added here.</p>
+    <div class="sec"><h2>Get the app</h2></div>
+    <div class="card inst"><b>iPhone</b><ol><li>Open the link in Safari</li><li>Tap Share, then Add to Home Screen</li></ol><b>Android</b><ol><li>Open the link in Chrome</li><li>Tap the menu, then Install app</li></ol></div>
+  </main>
+</section>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+.sheet.on{display:flex}
+.sheet .bd{background:var(--card);width:100%;max-width:600px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));animation:rise .25s ease}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:34px;margin:8px 0 10px}.sheet .desc{margin:14px 0 0}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:64px;justify-content:center;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;position:relative}
+.tab svg{width:24px;height:24px}.tab[aria-current=page]{color:var(--red)}
+.tab .bdg{position:absolute;top:8px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.poll{padding:18px}.poll p{margin:0 0 12px;font-weight:600}.opts{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:90px;margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Inter,sans-serif}
+.thx{color:var(--red);font-weight:600;font-size:14px;min-height:1.4em;margin-top:8px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bd" id="shB"></div></div>
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <a class="tab" href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="tab" href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+  <a class="tab" href="#local" data-v="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Local</a>
+  <a class="tab" href="#updates" data-v="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Updates<span class="bdg" id="updBdg" hidden></span></a>
+  <a class="tab" href="#office" data-v="office"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Office</a>
+</div></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
+const dObj=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const x=dObj(s);x.setDate(x.getDate()+n);return ds(x)};
+const diffD=(a,b)=>Math.round((dObj(b)-dObj(a))/864e5);
+const tl=t=>{if(!t)return['All day',''];let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return[m?`${h}:${pad(m)}`:`${h}`,ap]};
+const tStr=t=>tl(t).join(' ').trim();
+const fmt=(s,o)=>dObj(s).toLocaleDateString('en-US',o);
+let X={local:[],main:[],cele:{},vend:[],wins:[],onb:{}},T,NOW,EV=[],UPD=[],DL=[],OFF={},SRC={},filt='all',q='',srcF='both';
+const CAT={tr:['Training','--tr','--trb'],alc:['ALC committees','--alc','--alcb'],off:['Office','--off','--offb'],soc:['Events','--soc','--socb']};
+const cat=t=>/office clos|team meeting/i.test(t)?'off':/\balc\b|retreat/i.test(t)?'alc':/breakthrough|gus|murray|pickle|tech talk|training|class|contract|bootcamp|ignite|mastermind|kscore|zillow|command|luxury|workshop/i.test(t)?'tr':'soc';
+const REGDENY=/TL Lead Gen|Leadership (Meeting|Mtg|Briefing|Training)|Pre-Call|AHA Call|Recruit Luncheon|COR Party|MCTT|Growth Call|Social Equity|Non-Techie|Dollar-Per-Hour|Capper Capital|Juneteenth|Bday/i;
+const dayName=s=>s===T?'Today':s===addD(T,1)?'Tomorrow':fmt(s,{weekday:'long',month:'short',day:'numeric'});
+// pull the first useful link out of a description, and strip meeting boilerplate
+function linkOf(d){const u=(d.match(/https:\/\/[^\s<>"]+/)||[])[0];if(!u)return null;
+ const lab=/eventbrite/.test(u)?'RSVP on Eventbrite':/zoom\.us\/meeting\/register/.test(u)?'Register on Zoom':/zoom\.us/.test(u)?'Join on Zoom':/meet\.google/.test(u)?'Join on Google Meet':/forms\.gle|docs\.google\.com\/forms/.test(u)?'Open the form':'Open link';return[lab,u]}
+const clean=d=>d.replace(/Join with Google Meet:[\s\S]*$/i,'').replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
+const I={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M12 11v6M9 14h6"/></svg>',go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>'};
+let going={},seen='';try{going=JSON.parse(localStorage.getItem('hub.going')||'{}');seen=localStorage.getItem('hub.seen')||''}catch(_){}
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+
+// ---- load: live calendar endpoint first (hosted version), snapshot files otherwise ----
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function load(){
+ let ev;try{ev=await getJSON('data/events.json')}catch(_){ev={events:[]}}
+ SRC=ev.source==='live'?{live:1,at:new Date(ev.generatedAt)}:{live:0,asOf:ev.asOf};
+ const [u,d,o,lc,ll,ce,ve,wi,ob]=await Promise.all(['data/updates.json','data/deadlines.json','data/office.json','data/local.json','data/local-live.json','data/today.json','data/vendors.json','data/wins.json','data/onboarding.json'].map(x=>getJSON(x).catch(()=>({}))));
+ UPD=u.updates||[];OFF=o||{};X={local:lc.items||[],main:ll.events||[],cele:ce,vend:ve.vendors||[],wins:wi.wins||[],onb:ob};
+ // calendar events titled "DUE: …" or "Deadline: …" become deadlines automatically
+ const raw=ev.events||[];const calDL=[];
+ EV=raw.filter(e=>{const m=e.t.match(/^\s*(due|deadline)\s*[:\-–]\s*(.+)$/i);if(m){calDL.push({title:m[2].trim(),due:e.date,note:clean(e.d||''),link:linkOf(e.d||'')});return false}return true})
+  .map((e,i)=>({...e,id:'e'+i+e.date.replace(/-/g,''),until:e.until||e.date,c:cat(e.t),lk:linkOf(e.d||''),dd:clean(e.d||'')}));
+ let rg;try{rg=await getJSON('data/region.json')}catch(_){rg={events:[]}}
+ EV=EV.concat((rg.events||[]).filter(e=>!REGDENY.test(e.t)).map((e,i)=>({...e,src:'region',id:'r'+i+e.date.replace(/-/g,''),until:e.until||e.date,c:cat(e.t),lk:linkOf(e.d||''),dd:clean(e.d||'')})));
+ DL=[...(d.deadlines||[]),...calDL];
+ render();
+}
+const live=e=>e.until>T||(e.until===T&&(!e.e||e.e>NOW));
+const upcoming=()=>EV.filter(live).sort((a,b)=>(a.date+(a.s||'00')).localeCompare(b.date+(b.s||'00')));
+const openDL=()=>DL.filter(x=>x.due>=T).sort((a,b)=>a.due.localeCompare(b.due));
+const dlFor=e=>openDL().filter(x=>x.event?x.event===e.t:false);
+const openUpd=()=>UPD.filter(u=>!u.until||u.until>=T).sort((a,b)=>b.date.localeCompare(a.date));
+const gcal=e=>{const d=e.date.replace(/-/g,'');const dates=e.s?`${d}T${e.s.replace(':','')}00/${d}T${(e.e||e.s).replace(':','')}00`:`${d}/${addD(e.until,1).replace(/-/g,'')}`;
+ return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.t,dates,ctz:'America/New_York',details:e.dd+(e.lk?'\n'+e.lk[1]:''),location:e.loc||'KW Elite Partners III, Clermont'})};
+const pill=e=>`<span class="pill" style="--c:var(${CAT[e.c][1]});--cb:var(${CAT[e.c][2]})">${esc(CAT[e.c][0])}</span>`+(e.src==='region'?'<span class="pill reg">KW Region</span>':'');
+const left=x=>{const n=diffD(T,x.due);return n===0?'Due today':n===1?'Due tomorrow':`Due in ${n} days`};
+const dueH=e=>dlFor(e).map(x=>`<div class="due">${I.clock}${esc(x.title)} — ${esc(left(x).toLowerCase())}</div>`).join('');
+const actsH=e=>`<div class="acts">${e.lk?`<a class="btn pri" href="${esc(e.lk[1])}" target="_blank" rel="noopener">${I.ext}${esc(e.lk[0])}</a>`:''}<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">${I.cal}Add to calendar</a>${e.c!=='off'?`<button class="btn ${going[e.id]?'on':''}" data-go="${e.id}" aria-pressed="${!!going[e.id]}">${I.go}${going[e.id]?"I'm going":'Going?'}</button>`:''}</div>`;
+const row=(e,showDay)=>{const[a,b]=tl(e.s);const f=dlFor(e).length;return`<button class="card ev" data-ev="${e.id}"><span class="tm"><span class="num">${e.s?a:'All'}</span><small>${e.s?b+(e.e?' – '+tStr(e.e):''):'day'}</small></span><span>${showDay?`<span class="dn">${esc(dayName(e.date))}</span>`:''}<h3>${esc(e.t)}${going[e.id]?'<span class="gb">Going</span>':''}</h3><span class="meta">${pill(e)}${e.loc?`<span>${esc(e.loc)}</span>`:''}${f?`<span class="flag">${I.clock.replace('<svg','<svg width="14" height="14"')}Deadline</span>`:''}</span></span>${I.chev}</button>`};
+
+function home(){
+ const h=new Date().getHours();$('greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ $('today').textContent=fmt(T,{weekday:'long',month:'long',day:'numeric'})+' · Clermont office';
+ const all=upcoming();const up=all.filter(e=>e.src!=='region');const nx=up.find(e=>e.s&&e.c!=='off'&&e.date>=T)||up[0];
+ if(nx){const[a,b]=tl(nx.s);$('nextBox').innerHTML=`<div class="card next"><div class="lab">UP NEXT · ${esc(dayName(nx.date).toUpperCase())}</div><div class="when num">${a}<small>${b}${nx.e?' – '+tStr(nx.e):''}</small></div><h3>${esc(nx.t)}</h3><div class="meta">${pill(nx)}${nx.loc?`<span>${esc(nx.loc)}</span>`:''}</div>${nx.dd?`<p>${esc(nx.dd)}</p>`:''}${dueH(nx)}${actsH(nx)}</div>`}
+ else $('nextBox').innerHTML=`<div class="card next empty">No upcoming events on the calendar.</div>`;
+ $('week').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(T,i);const cs=[...new Set(EV.filter(e=>e.date<=d&&e.until>=d).map(e=>e.src==='region'?'reg':e.c))].sort().slice(0,4);return`<a class="wd ${i?'':'t'}" href="#calendar" data-day="${d}" aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}, ${cs.length?'has events':'no events'}"><span>${esc(fmt(d,{weekday:'short'}))}</span><span class="num">${dObj(d).getDate()}</span><span class="dots">${cs.map(c=>`<i style="--c:var(${c==='reg'?'--reg':CAT[c][1]})"></i>`).join('')}</span></a>`}).join('');
+ const dls=openDL();
+ $('dlWrap').innerHTML=dls.length?`<div class="sec"><h2>Deadlines</h2></div>`+dls.map(x=>{const n=diffD(T,x.due);const p=Math.max(8,Math.min(100,100-n*100/14));const ev=x.event&&EV.find(e=>e.t===x.event);return`<button class="card dl" ${ev?`data-ev="${ev.id}"`:''}><span class="ring" style="--p:${p}"><div><span><span class="num">${n||'!'}</span><small>${n===0?'TODAY':n===1?'DAY LEFT':'DAYS LEFT'}</small></span></div></span><span><h3>${esc(x.title)}</h3><p>${esc(fmt(x.due,{weekday:'long',month:'short',day:'numeric'}))}${x.note?' · '+esc(x.note):''}</p></span></button>`}).join(''):'';
+ const cl=upcoming().filter(e=>/office clos/i.test(e.t));const hb=$('hours');
+ if(cl.length){hb.style.display='flex';hb.className='card hours';hb.innerHTML=`${I.info}<div><b>Holiday hours</b><ul>${cl.map(e=>`<li>${esc(fmt(e.date,{weekday:'short',month:'short',day:'numeric'}))} — ${e.s?'closes at '+esc(tStr(e.s)):'closed'}</li>`).join('')}</ul></div>`}else hb.style.display='none';
+ const soon=up.filter(e=>e!==nx&&e.c!=='off'&&e.date>=T&&e.date<=addD(T,7)).slice(0,5);
+ $('soon').innerHTML=soon.length?`<div class="list">${soon.map(e=>row(e,1)).join('')}</div>`:'<div class="card empty">Nothing else on the calendar this week.</div>';
+ const seenT=new Set();const rg=all.filter(e=>e.src==='region'&&e.date>=T&&!seenT.has(e.t)&&seenT.add(e.t)).slice(0,4);
+ $('regBox').innerHTML=rg.length?`<div class="list">${rg.map(e=>row(e,1)).join('')}</div>`:'<div class="card empty">No regional events coming up.</div>';
+ $('homeUpd').innerHTML=openUpd().slice(0,2).map(updH).join('')||'<div class="card empty">No new updates.</div>';
+ poll();
+}
+function cal(){
+ $('chips').innerHTML=[['all','All'],...Object.entries(CAT).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${esc(v)}</button>`).join('');
+ $('seg').innerHTML=[['both','Both'],['office','Office'],['region','KW Region']].map(([k,v])=>`<button data-src="${k}" aria-pressed="${srcF===k}">${esc(v)}</button>`).join('');
+ const qq=q.toLowerCase();const items=upcoming().filter(e=>(srcF==='both'||(srcF==='region')===(e.src==='region'))&&(filt==='all'||e.c===filt)&&(!qq||(e.t+' '+e.loc+' '+e.dd).toLowerCase().includes(qq)));
+ if(!items.length){$('agenda').innerHTML='<div class="card empty">No upcoming events match.</div>';return}
+ let out='',cur='',mon='';
+ for(const e of items){const d=e.date<T?T:e.date;const m=fmt(d,{month:'long',year:'numeric'});
+  if(m!==mon){out+=(cur?'</div>':'')+`<h2 class="mon">${esc(m)}</h2>`;mon=m;cur=''}
+  if(d!==cur){out+=(cur?'</div>':'')+`<div class="day ${d===T?'t':''}" id="d-${d}">${esc(dayName(d))}${e.date<T?' · ongoing':''}</div><div class="list">`;cur=d}
+  out+=row(e)}
+ $('agenda').innerHTML=out+'</div>';
+}
+function updH(u){const ev=u.event&&EV.find(e=>e.t===u.event);const isNew=u.date>seen;return`<article class="card up"><div class="d">${esc(fmt(u.date,{weekday:'long',month:'long',day:'numeric'}))}${isNew?'<span class="new">NEW</span>':''}</div><h3>${esc(u.title)}</h3>${(u.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${u.list?`<ul>${u.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${u.link||ev?`<div class="acts">${u.link?`<a class="btn pri" href="${esc(u.link[1])}" target="_blank" rel="noopener">${I.ext}${esc(u.link[0])}</a>`:''}${ev?`<button class="btn" data-ev="${ev.id}">See the event</button>`:''}</div>`:''}</article>`}
+function upd(){$('updList').innerHTML=openUpd().map(updH).join('')||'<div class="card empty">No current updates.</div>';const n=openUpd().filter(u=>u.date>seen).length;const b=$('updBdg');b.hidden=!n;b.textContent=n}
+function office(){
+ const up=upcoming();
+ $('coms').innerHTML=(OFF.committees||[]).map(c=>{const n=up.find(e=>e.c==='alc'&&e.t.includes(c.match));const ini=c.lead.replace(/^Dr\.\s*/,'').split(/\s+/).map(w=>w[0]).slice(0,2).join('');return`<article class="card cm"><div class="hd"><span class="av">${esc(ini)}</span><div><h3>${esc(c.name)}</h3><div class="ld">Led by ${esc(c.lead)}</div></div></div><p>${esc(c.about)}</p><div class="nx">${n?`Next: ${esc(fmt(n.date,{weekday:'short',month:'short',day:'numeric'}))}${n.s?' · '+esc(tStr(n.s)):''}`:'Next meeting: to be scheduled'}</div>${n?`<button class="btn" data-ev="${n.id}" style="align-self:flex-start">Details</button>`:''}</article>`}).join('');
+ $('links').innerHTML=(OFF.address?`<a class="card lk" href="${esc(OFF.map)}" target="_blank" rel="noopener">${I.pin}<span><b>Office address</b><span>${esc(OFF.address)}</span></span></a>`:'')+(OFF.links||[]).map(([a,b,u])=>`<a class="card lk" href="${esc(u)}" target="_blank" rel="noopener">${I.ext}<span><b>${esc(a)}</b><span>${esc(b)}</span></span></a>`).join('');
+}
+// ---- Around Clermont ----
+function localItems(){
+ const a=X.local.filter(i=>(i.until||i.date)>=T).map(i=>{const next=i.days?i.days.find(d=>d>=T):(i.date<T?T:i.date);return{...i,next:next||i.date,src:'office'}});
+ const b=X.main.filter(e=>(e.until||e.date)>=T).map(e=>({...e,next:e.date,src:'main'}));
+ return[...a,...b].sort((x,y)=>(x.next+(x.s||'')).localeCompare(y.next+(y.s||'')))}
+const range=i=>{if(i.days){const ds=i.days.filter(d=>d>=T);return ds.map(d=>fmt(d,{month:'short',day:'numeric'})).join(', ')}if(i.until&&i.until!==i.date)return`${fmt(i.date,{month:'short',day:'numeric'})} – ${fmt(i.until,{month:'short',day:'numeric'})}`;return fmt(i.date,{weekday:'short',month:'short',day:'numeric'})};
+const bulb='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+function lcard(i){const ongoing=i.until&&i.date<=T&&!i.days;return`<article class="card lc"><div class="db">${ongoing?'<small>NOW</small><span class="num">→</span>':`<small>${esc(fmt(i.next,{month:'short'}).toUpperCase())}</small><span class="num">${dObj(i.next).getDate()}</span>`}</div><div><h3>${esc(i.t)}</h3><div class="meta" style="margin-top:4px"><span>${esc(range(i))}${i.s?' · '+esc(tStr(i.s))+(i.e?' – '+esc(tStr(i.e)):''):''}</span></div>${i.loc?`<div class="meta"><span>${esc(i.loc)}</span></div>`:''}${i.d?`<p>${esc(i.d)}</p>`:''}${i.tip?`<div class="tip">${bulb}<span>${esc(i.tip)}</span></div>`:''}<div class="acts">${i.url&&/^https:/.test(i.url)?`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">${I.ext}Details</a>`:''}<a class="btn" href="${esc(gcal({t:i.t,date:i.next,until:i.days?i.next:(i.until||i.next),s:i.s,e:i.e,dd:i.d||'',loc:i.loc}))}" target="_blank" rel="noopener">${I.cal}Add to calendar</a></div></div></article>`}
+function local(){const it=localItems();$('locSub').textContent=`${fmt(T,{month:'long'})} in town — for pop-bys, open-house timing and social posts.`;
+ $('locList').innerHTML=it.length?it.map(lcard).join(''):'<div class="card empty">Nothing listed right now.</div>';
+ const seen=new Set();const uniq=it.filter(i=>!seen.has(i.t)&&seen.add(i.t)).slice(0,6);
+ $('cap').textContent=`What's happening around Clermont this ${fmt(T,{month:'long'})}:\n\n`+uniq.map(i=>`• ${i.t} — ${range(i)}${i.loc?' ('+i.loc.split(',')[0]+')':''}`).join('\n')+`\n\nLooking for a home near all of this? Let's talk!\n#Clermont #ClermontFL #LakeCounty #ThingsToDo`;
+ const wk=addD(T,7);const tz=it.filter(i=>i.next<=wk).slice(0,3);$('locTeaser').innerHTML=tz.length?tz.map(lcard).join(''):'<div class="card empty">See what\'s coming up around town.</div>'}
+// ---- Celebrations & wins ----
+function celeWins(){const c=X.cele||{};const ok=c.date===T;const b=ok?c.birthdays||[]:[],a=ok?c.anniversaries||[]:[];
+ const grp=(h,list,an)=>list.length?`<div class="card cg"><h3>${h}</h3><div class="names">${list.map(n=>`<span class="nm ${an?'an':''}"><span class="av">${esc(n.replace(/^Dr\.\s*/,'').split(/\s+/).map(w=>w[0]).slice(0,2).join(''))}</span>${esc(n)}</span>`).join('')}</div></div>`:'';
+ $('celeBox').innerHTML=(b.length||a.length)?`<div class="sec"><h2>Celebrating today</h2></div>${grp('Happy birthday',b)}${grp('Happy Real-iversary',a,1)}`:'';
+ const trophy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>';
+ const w=X.wins.filter(x=>(x.until||addD(x.date,30))>=T).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ if(w.length)$('winBox').innerHTML=`<div class="sec"><h2>Wins</h2></div>`+w.map(x=>`<div class="card win"><span class="wi">${trophy}</span><div><b>${esc(x.name)}</b><span>${esc(x.text)}</span></div></div>`).join('');
+ else $('winBox').innerHTML=SRC.live?'':`<div class="sec"><h2>Wins</h2></div><div class="soon">New listings, closings and shout-outs show here for 30 days, then clear themselves.</div>`}
+// ---- Vendors & onboarding ----
+function vendors(){const v=X.vend;$('vendSec').hidden=!v.length&&SRC.live;if(!v.length){$('vend').innerHTML=`<div class="soon">Your preferred lenders, title companies, inspectors and more — with tap-to-call — go here.</div>`;return}
+ $('vend').innerHTML=v.map(x=>`<div class="card vd"><span class="cat">${esc(x.category)}</span><b>${esc(x.name)}</b>${x.company?`<span>${esc(x.company)}</span>`:''}${x.note?`<span style="font-size:14px;color:var(--mute)">${esc(x.note)}</span>`:''}<div class="acts">${x.phone?`<a class="btn pri" href="tel:${esc(x.phone.replace(/[^\d+]/g,''))}">Call ${esc(x.phone)}</a>`:''}${x.email?`<a class="btn" href="mailto:${esc(x.email)}">${esc(x.email)}</a>`:''}${x.web&&/^https:/.test(x.web)?`<a class="btn" href="${esc(x.web)}" target="_blank" rel="noopener">${I.ext}Website</a>`:''}</div></div>`).join('')}
+let done={};try{done=JSON.parse(localStorage.getItem('hub.onb')||'{}')}catch(_){}
+function onboarding(){const st=X.onb.stages||[];$('onb').innerHTML=(X.onb.sample?'<p class="note">Sample steps built from the office\'s trainings — swap in your real onboarding list.</p>':'')+st.map((g,gi)=>{const n=g.items.filter((_,i)=>done[gi+'-'+i]).length;return`<div class="card stage"><h3>${esc(g.name)}<span>${n} of ${g.items.length}</span></h3><div class="bar"><i style="width:${Math.round(n*100/g.items.length)}%"></i></div>${g.items.map((it,i)=>{const k=gi+'-'+i;return`<label class="chk ${done[k]?'done':''}"><input type="checkbox" data-onb="${k}" ${done[k]?'checked':''}><span>${esc(it)}</span></label>`}).join('')}</div>`}).join('')}
+function poll(){let v='',txt='';try{v=localStorage.getItem('hub.poll')||'';txt=localStorage.getItem('hub.idea')||''}catch(_){}
+ $('pollBox').innerHTML=`<div class="card poll"><p>Where do you want to hear about office events?</p><div class="opts">${['This app','Email','Text message','Lobby TV','Team meetings'].map(o=>`<button class="btn ${v===o?'on':''}" data-poll="${esc(o)}" aria-pressed="${v===o}">${esc(o)}</button>`).join('')}</div><label for="idea" style="display:block;margin-top:18px;font-weight:600">What would make this app more useful?</label><textarea id="idea" placeholder="Ideas, missing info, anything">${esc(txt)}</textarea><div class="acts" style="margin-top:10px"><button class="btn pri" id="send">Send feedback</button></div><div class="thx" id="thx" aria-live="polite"></div><p class="note" style="margin:4px 0 0">Preview: answers stay on this device. After launch, leadership sees everyone's answers.</p></div>`}
+function openEv(id){const e=EV.find(x=>x.id===id);if(!e)return;const t=e.s?tStr(e.s)+(e.e?' – '+tStr(e.e):''):'All day';
+ $('shB').innerHTML=`<button class="x" id="shX" aria-label="Close">×</button><div class="meta" style="padding-top:12px">${esc(fmt(e.date,{weekday:'long',month:'long',day:'numeric'}))}${e.until!==e.date?' – '+esc(fmt(e.until,{month:'long',day:'numeric'})):''}</div><h3 id="shT">${esc(e.t)}</h3><div class="meta"><span>${esc(t)}</span>${pill(e)}${e.loc?`<span>${esc(e.loc)}</span>`:''}</div>${e.dd?`<p class="desc">${esc(e.dd)}</p>`:''}${dueH(e)}${actsH(e)}`;
+ $('sheet').classList.add('on');$('shX').focus()}
+const closeSh=()=>$('sheet').classList.remove('on');
+function sync(){const s=$('sync');if(SRC.live)s.innerHTML=`<b><span class="dot"></span>Live</b>Synced ${esc(SRC.at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))}`;else s.innerHTML=`<b><span class="dot snap"></span>Preview</b>Office + region as of ${esc(fmt(SRC.asOf||T,{month:'short',day:'numeric'}))}`}
+function render(){const n=new Date();T=ds(n);NOW=`${pad(n.getHours())}:${pad(n.getMinutes())}`;home();cal();upd();office();local();celeWins();vendors();onboarding();sync()}
+function route(){const v=(location.hash||'#home').slice(1);const ok=['home','calendar','local','updates','office'].includes(v)?v:'home';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+ document.querySelectorAll('.tab').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(ok==='updates'&&UPD.length){const m=UPD.map(u=>u.date).sort().pop();if(m>seen){seen=m;store('hub.seen',m);setTimeout(()=>{$('updBdg').hidden=true},1500)}}
+ window.scrollTo(0,0)}
+document.addEventListener('click',ev=>{const t=ev.target;
+ const g=t.closest('[data-go]');if(g){const id=g.dataset.go;going[id]=!going[id];store('hub.going',JSON.stringify(going));const op=$('sheet').classList.contains('on');render();if(op)openEv(id);return}
+ const f=t.closest('[data-f]');if(f){filt=f.dataset.f;cal();return}
+ const sb=t.closest('[data-src]');if(sb){srcF=sb.dataset.src;cal();return}
+ const sg=t.closest('[data-srcgo]');if(sg){srcF=sg.dataset.srcgo;filt='all';cal()}
+ const wd=t.closest('[data-day]');if(wd){filt='all';srcF='both';q='';$('q').value='';cal();setTimeout(()=>{const el=$('d-'+wd.dataset.day);if(el)el.scrollIntoView({block:'start'})},60);return}
+ const p=t.closest('[data-poll]');if(p){store('hub.poll',p.dataset.poll);const keep=$('idea').value;poll();$('idea').value=keep;$('thx').textContent='Thanks — vote counted.';return}
+ const ob=t.closest('[data-onb]');if(ob){done[ob.dataset.onb]=ob.checked;store('hub.onb',JSON.stringify(done));onboarding();return}
+ if(t.id==='copyCap'){navigator.clipboard.writeText($('cap').textContent).then(()=>{$('capThx').textContent='Copied — paste it into your post.'},()=>{$('capThx').textContent='Press and hold the caption to copy it.'});return}
+ if(t.id==='send'){const v=$('idea').value.trim();store('hub.idea',v);$('thx').textContent=v?'Thanks — got it.':'Type an idea first.';return}
+ const e=t.closest('[data-ev]');if(e){openEv(e.dataset.ev);return}
+ if(t.id==='shX'||t.id==='sheet')closeSh()});
+$('q').addEventListener('input',e=>{q=e.target.value;cal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
+window.addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)(SRC.live?load():render())});
+setInterval(()=>SRC.live?load():render(),5*60*1000); // re-check every 5 minutes: past events, deadlines and old updates drop off on their own
+route();load();
+try{if('serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
+}
+</script>
+</body>
+</html>

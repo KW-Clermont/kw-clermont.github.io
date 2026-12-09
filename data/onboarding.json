@@ -1,0 +1,37 @@
+{
+"sample": true,
+"stages": [
+{
+"name": "Days 0–10",
+"items": [
+"Get your KW email and Command login set up",
+"Connect your email and import contacts in Command (Tech Talk with Amber)",
+"Book your headshots",
+"Join the office Facebook agent page"
+]
+},
+{
+"name": "Days 11–30",
+"items": [
+"Attend a Pickle Barrel Session (first-year agents)",
+"Sit in on a Tuesday training with Gus",
+"Pick an ALC committee to visit"
+]
+},
+{
+"name": "Days 31–60",
+"items": [
+"Register for the next Breakthrough 120",
+"Set up a SmartPlan for your sphere in Command",
+"Hold or co-host your first open house"
+]
+},
+{
+"name": "Days 61–90",
+"items": [
+"Build your 2027 GPS & 4-1-1 (Command Your Year)",
+"Meet with leadership for a 90-day check-in"
+]
+}
+]
+}

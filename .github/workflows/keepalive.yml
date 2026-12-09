@@ -1,0 +1,20 @@
+name: Keep the 15-minute refresh switched on
+# GitHub pauses scheduled jobs on repos with no activity for 60 days; this makes a tiny commit monthly.
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "kw-hub-bot"
+          git config user.email "kw-hub-bot@users.noreply.github.com"
+          date -u > .keepalive
+          git add .keepalive
+          git commit -m "Keep scheduled refresh active"
+          git push

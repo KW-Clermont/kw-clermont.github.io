@@ -1,0 +1,303 @@
+{
+"source": "snapshot",
+"asOf": "2026-12-09",
+"events": [
+{
+"date": "2026-11-21",
+"s": null,
+"e": null,
+"t": "Clermont Enchanted Forest",
+"loc": "Victory Pointe Park",
+"d": "A nostalgic stroll among decorated trees to celebrate the holiday season.",
+"until": "2027-01-02"
+},
+{
+"date": "2026-12-07",
+"s": "09:00",
+"e": "12:00",
+"t": "Breakthrough 120 – Lead Gen & Lead Follow-Up",
+"loc": "Training Room",
+"d": "Breakthrough 120 session. https://www.eventbrite.com/e/breakthrough-120-tickets-2005406089598"
+},
+{
+"date": "2026-12-08",
+"s": "09:00",
+"e": "12:00",
+"t": "Breakthrough 120 – Buyer & Seller Appointments",
+"loc": "Training Room",
+"d": "Breakthrough 120 session. https://www.eventbrite.com/e/breakthrough-120-tickets-2005406089598"
+},
+{
+"date": "2026-12-08",
+"s": "09:00",
+"e": "10:00",
+"t": "Listing Appointments with Gus",
+"loc": "Zoom",
+"d": "Tuesday training with Gus Ortiz. https://us02web.zoom.us/meeting/register/3SnT_ONPT8KjCFxFrRhFQg#/registration"
+},
+{
+"date": "2026-12-08",
+"s": "09:15",
+"e": "10:15",
+"t": "ALC Culture Committee with Matt Yoder",
+"loc": "Google Meet",
+"d": "Culture Committee meeting. https://meet.google.com/rfo-ypti-vsm"
+},
+{
+"date": "2026-12-08",
+"s": "15:00",
+"e": "17:00",
+"t": "ALC Agent Success with Trevor Zwick",
+"loc": "Google Meet",
+"d": "Practice conversations, build confidence and sharpen your lead generation. https://meet.google.com/jfq-jvjs-aos"
+},
+{
+"date": "2026-12-09",
+"s": "09:00",
+"e": "12:00",
+"t": "Breakthrough 120 – Open Houses",
+"loc": "Training Room",
+"d": "Planning and running open houses that generate leads. https://www.eventbrite.com/e/breakthrough-120-tickets-2005406089598"
+},
+{
+"date": "2026-12-09",
+"s": "14:00",
+"e": "15:00",
+"t": "Standard Contract with Murray Coleman",
+"loc": "Zoom",
+"d": "Contract class on Zoom — the class link is on Murray Coleman's site. https://www.murraycoleman.com"
+},
+{
+"date": "2026-12-10",
+"s": "09:00",
+"e": "12:00",
+"t": "Breakthrough 120 – Social Media + Modern Lead Gen",
+"loc": "Training Room",
+"d": "Social media and modern lead generation. https://www.eventbrite.com/e/breakthrough-120-tickets-2005406089598"
+},
+{
+"date": "2026-12-10",
+"s": "11:00",
+"e": "11:45",
+"t": "Tech Talk with Amber",
+"loc": "Google Meet",
+"d": "Quick tech session with Amber Braithwaite. https://meet.google.com/sts-dpry-ugs"
+},
+{
+"date": "2026-12-10",
+"s": "11:00",
+"e": "12:00",
+"t": "ALC Community Awareness Committee with Regina Cruz-Morales",
+"loc": "Google Meet",
+"d": "Connect your business with city organizations, events and trainings — how can we, as individuals and a whole Market Center, connect with our city? https://meet.google.com/mvo-gyqv-tuo"
+},
+{
+"date": "2026-12-15",
+"s": "09:00",
+"e": "10:00",
+"t": "Buyer Appointments with Gus",
+"loc": "Zoom",
+"d": "Tuesday training with Gus Ortiz. https://us02web.zoom.us/meeting/register/3SnT_ONPT8KjCFxFrRhFQg#/registration"
+},
+{
+"date": "2026-12-15",
+"s": "11:00",
+"e": "12:00",
+"t": "ALC Finance Committee with Chris Chuck",
+"loc": "Google Meet",
+"d": "Monitor income and expenses, budgeting and forecasting — for your own business and the Market Center. https://meet.google.com/yhx-yimv-rwq"
+},
+{
+"date": "2026-12-15",
+"s": "15:30",
+"e": "17:00",
+"t": "Career Night – Explore Real Estate",
+"loc": "Office",
+"d": "Invite people considering a career in real estate to come explore the opportunity."
+},
+{
+"date": "2026-12-16",
+"s": "12:00",
+"e": "13:00",
+"t": "Team Meeting / Wrap It Up",
+"loc": "Office",
+"d": "The last team meeting of 2026, followed by our Wrap It Up holiday social."
+},
+{
+"date": "2026-12-16",
+"s": null,
+"e": null,
+"t": "Holiday Event – Wrap It Up",
+"loc": "Office",
+"d": "A holiday social to bring some cheer to our associates."
+},
+{
+"date": "2026-12-21",
+"s": "17:30",
+"e": "18:30",
+"t": "Pickle Barrel Sessions",
+"loc": "Training Room",
+"d": "For agents with one year or less in real estate. Invitation only. Pro tips and real-world guidance for new agents, hosted by Tom McKnight and Patty True."
+},
+{
+"date": "2026-12-23",
+"s": "14:00",
+"e": null,
+"t": "Office closes at 2 PM",
+"loc": "",
+"d": "Holiday hours."
+},
+{
+"date": "2026-12-24",
+"s": null,
+"e": null,
+"t": "Office closed",
+"loc": "",
+"d": "Christmas Eve."
+},
+{
+"date": "2026-12-25",
+"s": null,
+"e": null,
+"t": "Office closed",
+"loc": "",
+"d": "Christmas Day."
+},
+{
+"date": "2026-12-30",
+"s": "14:00",
+"e": null,
+"t": "Office closes at 2 PM",
+"loc": "",
+"d": "Holiday hours."
+},
+{
+"date": "2026-12-31",
+"s": null,
+"e": null,
+"t": "Office closed",
+"loc": "",
+"d": "New Year's Eve."
+},
+{
+"date": "2027-01-01",
+"s": null,
+"e": null,
+"t": "Office closed",
+"loc": "",
+"d": "New Year's Day."
+},
+{
+"date": "2027-01-04",
+"s": "13:00",
+"e": "14:00",
+"t": "Pickle Barrel Sessions",
+"loc": "Training Room",
+"d": "For agents with one year or less in real estate. Invitation only. Pro tips and real-world guidance for new agents, hosted by Tom McKnight and Patty True. https://www.eventbrite.com/e/pickle-barrel-sessions-invitation-only-tickets-784551844687"
+},
+{
+"date": "2027-01-05",
+"s": "09:15",
+"e": "10:15",
+"t": "ALC Culture Committee with Matt Yoder",
+"loc": "Board Room",
+"d": "Meet with Matt, Trevor and Vinny."
+},
+{
+"date": "2027-01-07",
+"s": "12:00",
+"e": "13:00",
+"t": "ALC Growth Committee with Ed Lian",
+"loc": "Google Meet",
+"d": "Attract, engage and welcome talented agents by sharing our Market Center's value, culture and opportunities. https://meet.google.com/yxk-gtdq-wbs"
+},
+{
+"date": "2027-01-08",
+"s": null,
+"e": null,
+"t": "2027 ALC Retreat",
+"loc": "",
+"d": "Welcome event for our 2027 ALC members."
+},
+{
+"date": "2027-01-14",
+"s": "11:00",
+"e": "12:00",
+"t": "ALC Finance Committee with Chris Chuck",
+"loc": "Board Room",
+"d": "Monitor income and expenses, budgeting and forecasting — for your own business and the Market Center."
+},
+{
+"date": "2027-01-18",
+"s": "17:30",
+"e": "18:30",
+"t": "Pickle Barrel Sessions",
+"loc": "Training Room",
+"d": "For agents with one year or less in real estate. Invitation only. Pro tips and real-world guidance for new agents, hosted by Tom McKnight and Patty True."
+},
+{
+"date": "2027-01-28",
+"s": "11:00",
+"e": "12:00",
+"t": "ALC Community Awareness Committee with Regina Cruz-Morales",
+"loc": "Board Room",
+"d": "Connect your business with city organizations, events and trainings — how can we, as individuals and a whole Market Center, connect with our city?"
+},
+{
+"date": "2027-02-01",
+"s": "13:00",
+"e": "14:00",
+"t": "Pickle Barrel Sessions",
+"loc": "Training Room",
+"d": "For agents with one year or less in real estate. Invitation only. Pro tips and real-world guidance for new agents, hosted by Tom McKnight and Patty True. https://www.eventbrite.com/e/pickle-barrel-sessions-invitation-only-tickets-784551844687"
+},
+{
+"date": "2027-02-02",
+"s": "09:15",
+"e": "10:15",
+"t": "ALC Culture Committee with Matt Yoder",
+"loc": "Board Room",
+"d": "Meet with Matt, Trevor and Vinny."
+},
+{
+"date": "2027-02-04",
+"s": "12:00",
+"e": "13:00",
+"t": "ALC Growth Committee with Ed Lian",
+"loc": "Google Meet",
+"d": "Attract, engage and welcome talented agents by sharing our Market Center's value, culture and opportunities. https://meet.google.com/yxk-gtdq-wbs"
+},
+{
+"date": "2027-02-11",
+"s": "11:00",
+"e": "12:00",
+"t": "ALC Finance Committee with Chris Chuck",
+"loc": "Board Room",
+"d": "Monitor income and expenses, budgeting and forecasting — for your own business and the Market Center."
+},
+{
+"date": "2027-02-15",
+"s": "17:30",
+"e": "18:30",
+"t": "Pickle Barrel Sessions",
+"loc": "Training Room",
+"d": "For agents with one year or less in real estate. Invitation only. Pro tips and real-world guidance for new agents, hosted by Tom McKnight and Patty True."
+},
+{
+"date": "2027-02-25",
+"s": "11:00",
+"e": "12:00",
+"t": "ALC Community Awareness Committee with Regina Cruz-Morales",
+"loc": "Board Room",
+"d": "Connect your business with city organizations, events and trainings — how can we, as individuals and a whole Market Center, connect with our city?"
+},
+{
+"date": "2027-03-05",
+"s": null,
+"e": null,
+"t": "Awards",
+"loc": "",
+"d": "Annual awards. Details to come."
+}
+]
+}
