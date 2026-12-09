@@ -245,6 +245,7 @@ let X={local:[],main:[],cele:{},vend:[],wins:[],onb:{}},T,NOW,EV=[],UPD=[],DL=[]
 const CAT={tr:['Training','--tr','--trb'],alc:['ALC committees','--alc','--alcb'],off:['Office','--off','--offb'],soc:['Events','--soc','--socb']};
 const cat=t=>/office clos|team meeting/i.test(t)?'off':/\balc\b|retreat/i.test(t)?'alc':/breakthrough|gus|murray|pickle|tech talk|training|class|contract|bootcamp|ignite|mastermind|kscore|zillow|command|luxury|workshop/i.test(t)?'tr':'soc';
 const REGDENY=/TL Lead Gen|Leadership (Meeting|Mtg|Briefing|Training)|Pre-Call|AHA Call|Recruit Luncheon|COR Party|MCTT|Growth Call|Social Equity|Non-Techie|Dollar-Per-Hour|Capper Capital|Juneteenth|Bday/i;
+const nt=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const dayName=s=>s===T?'Today':s===addD(T,1)?'Tomorrow':fmt(s,{weekday:'long',month:'short',day:'numeric'});
 // pull the first useful link out of a description, and strip meeting boilerplate
 function linkOf(d){const u=(d.match(/https:\/\/[^\s<>"]+/)||[])[0];if(!u)return null;
@@ -273,7 +274,7 @@ async function load(){
 const live=e=>e.until>T||(e.until===T&&(!e.e||e.e>NOW));
 const upcoming=()=>EV.filter(live).sort((a,b)=>(a.date+(a.s||'00')).localeCompare(b.date+(b.s||'00')));
 const openDL=()=>DL.filter(x=>x.due>=T).sort((a,b)=>a.due.localeCompare(b.due));
-const dlFor=e=>openDL().filter(x=>x.event?x.event===e.t:false);
+const dlFor=e=>openDL().filter(x=>x.event?nt(x.event)===nt(e.t):false);
 const openUpd=()=>UPD.filter(u=>!u.until||u.until>=T).sort((a,b)=>b.date.localeCompare(a.date));
 const gcal=e=>{const d=e.date.replace(/-/g,'');const dates=e.s?`${d}T${e.s.replace(':','')}00/${d}T${(e.e||e.s).replace(':','')}00`:`${d}/${addD(e.until,1).replace(/-/g,'')}`;
  return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.t,dates,ctz:'America/New_York',details:e.dd+(e.lk?'\n'+e.lk[1]:''),location:e.loc||'KW Elite Partners III, Clermont'})};
@@ -291,9 +292,9 @@ function home(){
  else $('nextBox').innerHTML=`<div class="card next empty">No upcoming events on the calendar.</div>`;
  $('week').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(T,i);const cs=[...new Set(EV.filter(e=>e.date<=d&&e.until>=d).map(e=>e.src==='region'?'reg':e.c))].sort().slice(0,4);return`<a class="wd ${i?'':'t'}" href="#calendar" data-day="${d}" aria-label="${esc(fmt(d,{weekday:'long',month:'long',day:'numeric'}))}, ${cs.length?'has events':'no events'}"><span>${esc(fmt(d,{weekday:'short'}))}</span><span class="num">${dObj(d).getDate()}</span><span class="dots">${cs.map(c=>`<i style="--c:var(${c==='reg'?'--reg':CAT[c][1]})"></i>`).join('')}</span></a>`}).join('');
  const dls=openDL();
- $('dlWrap').innerHTML=dls.length?`<div class="sec"><h2>Deadlines</h2></div>`+dls.map(x=>{const n=diffD(T,x.due);const p=Math.max(8,Math.min(100,100-n*100/14));const ev=x.event&&EV.find(e=>e.t===x.event);return`<button class="card dl" ${ev?`data-ev="${ev.id}"`:''}><span class="ring" style="--p:${p}"><div><span><span class="num">${n||'!'}</span><small>${n===0?'TODAY':n===1?'DAY LEFT':'DAYS LEFT'}</small></span></div></span><span><h3>${esc(x.title)}</h3><p>${esc(fmt(x.due,{weekday:'long',month:'short',day:'numeric'}))}${x.note?' · '+esc(x.note):''}</p></span></button>`}).join(''):'';
+ $('dlWrap').innerHTML=dls.length?`<div class="sec"><h2>Deadlines</h2></div>`+dls.map(x=>{const n=diffD(T,x.due);const p=Math.max(8,Math.min(100,100-n*100/14));const ev=x.event&&EV.find(e=>nt(e.t)===nt(x.event));return`<button class="card dl" ${ev?`data-ev="${ev.id}"`:''}><span class="ring" style="--p:${p}"><div><span><span class="num">${n||'!'}</span><small>${n===0?'TODAY':n===1?'DAY LEFT':'DAYS LEFT'}</small></span></div></span><span><h3>${esc(x.title)}</h3><p>${esc(fmt(x.due,{weekday:'long',month:'short',day:'numeric'}))}${x.note?' · '+esc(x.note):''}</p></span></button>`}).join(''):'';
  const cl=upcoming().filter(e=>/office clos/i.test(e.t));const hb=$('hours');
- if(cl.length){hb.style.display='flex';hb.className='card hours';hb.innerHTML=`${I.info}<div><b>Holiday hours</b><ul>${cl.map(e=>`<li>${esc(fmt(e.date,{weekday:'short',month:'short',day:'numeric'}))} — ${e.s?'closes at '+esc(tStr(e.s)):'closed'}</li>`).join('')}</ul></div>`}else hb.style.display='none';
+ if(cl.length){hb.style.display='flex';hb.className='card hours';hb.innerHTML=`${I.info}<div><b>Holiday hours</b><ul>${cl.map(e=>`<li>${esc(fmt(e.date,{weekday:'short',month:'short',day:'numeric'}))} — ${/clos\w* at/i.test(e.t)&&e.s?'closes at '+esc(tStr(e.s)):'closed'}</li>`).join('')}</ul></div>`}else hb.style.display='none';
  const soon=up.filter(e=>e!==nx&&e.c!=='off'&&e.date>=T&&e.date<=addD(T,7)).slice(0,5);
  $('soon').innerHTML=soon.length?`<div class="list">${soon.map(e=>row(e,1)).join('')}</div>`:'<div class="card empty">Nothing else on the calendar this week.</div>';
  const seenT=new Set();const rg=all.filter(e=>e.src==='region'&&e.date>=T&&!seenT.has(e.t)&&seenT.add(e.t)).slice(0,4);
@@ -313,7 +314,7 @@ function cal(){
   out+=row(e)}
  $('agenda').innerHTML=out+'</div>';
 }
-function updH(u){const ev=u.event&&EV.find(e=>e.t===u.event);const isNew=u.date>seen;return`<article class="card up"><div class="d">${esc(fmt(u.date,{weekday:'long',month:'long',day:'numeric'}))}${isNew?'<span class="new">NEW</span>':''}</div><h3>${esc(u.title)}</h3>${(u.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${u.list?`<ul>${u.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${u.link||ev?`<div class="acts">${u.link?`<a class="btn pri" href="${esc(u.link[1])}" target="_blank" rel="noopener">${I.ext}${esc(u.link[0])}</a>`:''}${ev?`<button class="btn" data-ev="${ev.id}">See the event</button>`:''}</div>`:''}</article>`}
+function updH(u){const ev=u.event&&EV.find(e=>nt(e.t)===nt(u.event));const isNew=u.date>seen;return`<article class="card up"><div class="d">${esc(fmt(u.date,{weekday:'long',month:'long',day:'numeric'}))}${isNew?'<span class="new">NEW</span>':''}</div><h3>${esc(u.title)}</h3>${(u.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${u.list?`<ul>${u.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${u.link||ev?`<div class="acts">${u.link?`<a class="btn pri" href="${esc(u.link[1])}" target="_blank" rel="noopener">${I.ext}${esc(u.link[0])}</a>`:''}${ev?`<button class="btn" data-ev="${ev.id}">See the event</button>`:''}</div>`:''}</article>`}
 function upd(){$('updList').innerHTML=openUpd().map(updH).join('')||'<div class="card empty">No current updates.</div>';const n=openUpd().filter(u=>u.date>seen).length;const b=$('updBdg');b.hidden=!n;b.textContent=n}
 function office(){
  const up=upcoming();
