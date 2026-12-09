@@ -90,8 +90,8 @@ main{padding:0 16px}
     <div id="soon"></div>
     <div id="celeBox"></div>
     <div id="winBox"></div>
-    <div class="sec"><h2>Around Clermont</h2><a href="#local">See all</a></div>
-    <div id="locTeaser"></div>
+    <div id="locWrap" hidden><div class="sec"><h2>Around Clermont</h2><a href="#local">See all</a></div>
+    <div id="locTeaser"></div></div>
     <div class="sec"><h2>KW Region &amp; National</h2><a href="#calendar" data-srcgo="all">See all</a></div>
     <div id="regBox"></div>
     <div class="sec"><h2>Latest updates</h2><a href="#updates">See all</a></div>
@@ -218,7 +218,7 @@ main{padding:0 16px}
 .sheet h3{font-size:34px;margin:8px 0 10px}.sheet .desc{margin:14px 0 0}
 .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .in{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs .in{max-width:600px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.tab[hidden]{display:none}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:64px;justify-content:center;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;position:relative}
 .tab svg{width:24px;height:24px}.tab[aria-current=page]{color:var(--red)}
 .tab .bdg[hidden]{display:none}.tab .bdg{position:absolute;top:8px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
@@ -230,7 +230,7 @@ textarea{width:100%;min-height:90px;margin-top:8px;padding:12px;border-radius:12
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a class="tab" href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a class="tab" href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
-  <a class="tab" href="#local" data-v="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Local</a>
+  <a class="tab" href="#local" data-v="local" id="localTab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Local</a>
   <a class="tab" href="#updates" data-v="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Updates<span class="bdg" id="updBdg" hidden></span></a>
   <a class="tab" href="#office" data-v="office"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Office</a>
 </div></nav>
@@ -247,6 +247,7 @@ const diffD=(a,b)=>Math.round((dObj(b)-dObj(a))/864e5);
 const tl=t=>{if(!t)return['All day',''];let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return[m?`${h}:${pad(m)}`:`${h}`,ap]};
 const tStr=t=>tl(t).join(' ').trim();
 const fmt=(s,o)=>dObj(s).toLocaleDateString('en-US',o);
+const SHOW_LOCAL=false; // set to true to bring back the Around Clermont tab
 let X={local:[],main:[],cele:{},vend:[],wins:[],onb:{}},T,NOW,EV=[],UPD=[],DL=[],OFF={},SRC={},filt='all',q='',srcF='office';
 const CAT={tr:['Training','--tr','--trb'],alc:['ALC committees','--alc','--alcb'],off:['Office','--off','--offb'],soc:['Events','--soc','--socb']};
 const cat=t=>/office clos|team meeting/i.test(t)?'off':/\balc\b|retreat/i.test(t)?'alc':/breakthrough|gus|murray|pickle|tech talk|training|class|contract|bootcamp|ignite|mastermind|kscore|zillow|command|luxury|workshop/i.test(t)?'tr':'soc';
@@ -390,8 +391,9 @@ function openEv(id){const e=EV.find(x=>x.id===id);if(!e)return;const t=e.s?tStr(
  $('sheet').classList.add('on');$('shX').focus()}
 const closeSh=()=>$('sheet').classList.remove('on');
 function sync(){const s=$('sync');if(SRC.live)s.innerHTML=`<b><span class="dot"></span>Live</b>Synced ${esc(SRC.at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))}`;else s.innerHTML=`<b><span class="dot snap"></span>Preview</b>Calendars as of ${esc(fmt(SRC.asOf||T,{month:'short',day:'numeric'}))}`}
+if(SHOW_LOCAL){$('localTab').hidden=false;$('locWrap').hidden=false}
 function render(){const n=new Date();T=ds(n);NOW=`${pad(n.getHours())}:${pad(n.getMinutes())}`;home();pushUI();cal();upd();office();local();celeWins();vendors();onboarding();sync()}
-function route(){const v=(location.hash||'#home').slice(1);const ok=['home','calendar','local','updates','office'].includes(v)?v:'home';
+function route(){const v=(location.hash||'#home').slice(1);const ok=['home','calendar',...(SHOW_LOCAL?['local']:[]),'updates','office'].includes(v)?v:'home';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
  document.querySelectorAll('.tab').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(ok==='updates'&&UPD.length){const m=UPD.map(u=>u.date).sort().pop();if(m>seen){seen=m;store('hub.seen',m);setTimeout(()=>{$('updBdg').hidden=true},1500)}}
