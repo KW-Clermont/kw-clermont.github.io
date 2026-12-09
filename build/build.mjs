@@ -1,6 +1,7 @@
 // Fetches the office + regional Google Calendars (iCal) and writes data/events.json and data/region.json.
 // Runs in GitHub Actions every 15 minutes. The office calendar's secret link stays in a repo secret.
-import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const TZ = 'America/New_York';
 const DAYS_BACK = 1, DAYS_AHEAD = 200;
@@ -104,6 +105,28 @@ function expand(events, lo, hi) {
   return res.filter(o => (o.until || o.date) >= lo && o.date <= hi).sort((a, b) => (a.date + (a.s || '')).localeCompare(b.date + (b.s || '')));
 }
 
+// One small .ics file per event so iPhone / Apple Calendar can add it with one tap
+const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const utc = (d, t) => { const [y, m, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return zonedToDate(y, m, dd, h, mi, TZ).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); };
+function withIcs(events, src) {
+  mkdirSync('data/ics', { recursive: true });
+  return events.map(e => {
+    const k = createHash('sha1').update([src, e.date, e.s || '', e.t].join('|')).digest('hex').slice(0, 12);
+    const link = (String(e.d || '').match(/https?:\/\/\S+/) || [])[0] || '';
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KW Clermont//Office App//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      `UID:${k}@kw-clermont.github.io`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')}`];
+    if (e.s) { lines.push(`DTSTART:${utc(e.date, e.s)}`, `DTEND:${utc(e.date, e.e || e.s)}`); }
+    else { lines.push(`DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(e.until || e.date, 1).replace(/-/g, '')}`); }
+    lines.push(`SUMMARY:${icsEsc(e.t)}`);
+    if (e.loc) lines.push(`LOCATION:${icsEsc(e.loc)}`);
+    if (e.d) lines.push(`DESCRIPTION:${icsEsc(e.d)}`);
+    if (link) lines.push(`URL:${link}`);
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    writeFileSync(`data/ics/${k}.ics`, lines.join('\r\n') + '\r\n');
+    return { ...e, k };
+  });
+}
+
 async function build(url, file, name, filter) {
   const today = partsIn(new Date(), TZ).d, lo = addDays(today, -DAYS_BACK), hi = addDays(today, DAYS_AHEAD);
   try {
@@ -111,6 +134,7 @@ async function build(url, file, name, filter) {
     const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
     let events = expand(parseICS(await r.text()), lo, hi);
     if (filter) events = events.filter(filter);
+    events = withIcs(events, name);
     writeFileSync(file, JSON.stringify({ source: 'live', name, generatedAt: new Date().toISOString(), events }));
     console.log(`${name}: ${events.length} events → ${file}`);
   } catch (err) {
@@ -177,6 +201,6 @@ try {
     if (dt.until !== dt.date) o.until = dt.until;
     events.push(o);
   }
-  writeFileSync('data/national.json', JSON.stringify({ source: 'live', name: 'KW National', generatedAt: new Date().toISOString(), events }));
+  writeFileSync('data/national.json', JSON.stringify({ source: 'live', name: 'KW National', generatedAt: new Date().toISOString(), events: withIcs(events, 'KW National') }));
   console.log(`KW National: ${events.length} events`);
 } catch (err) { console.error('KW National: ' + err.message + ' — keeping the last saved copy'); if (!existsSync('data/national.json')) writeFileSync('data/national.json', JSON.stringify({ source: 'snapshot', events: [] })); }
