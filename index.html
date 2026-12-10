@@ -434,8 +434,10 @@ document.addEventListener('click',ev=>{const t=ev.target;
 $('q').addEventListener('input',e=>{q=e.target.value;cal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSh()});
 window.addEventListener('hashchange',route);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)(SRC.live?load():render())});
-setInterval(()=>SRC.live?load():render(),5*60*1000); // re-check every 5 minutes: past events, deadlines and old updates drop off on their own
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+window.addEventListener('pageshow',e=>{if(e.persisted)load()});
+window.addEventListener('focus',()=>{if(ds(new Date())!==T)load()});
+let tick=0;setInterval(()=>{tick++;if(ds(new Date())!==T||tick%5===0)load();else render()},60*1000); // re-check every 5 minutes: past events, deadlines and old updates drop off on their own
 route();load();
 
 }
